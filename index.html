@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>선생님의 미초아칸 여행기</title>
+<style>
+/* VOICE: 따뜻한 여행 일지. 선생님이 직접 다녀온 이야기를 넘겨 보는 느낌
+   IDEA: 크래프트지 여행 수첩 + 손그림 지도, 사진은 마스킹테이프로 붙임
+   PICTURE: 실제 위경도로 찍은 멕시코·미초아칸 지도와 걸어 다니는 여행자
+   COLOUR and TYPE: 크래프트 #e9d7b5, 종이 #fffaf0, 마리골드 #f29a2e, 질문 #b4410f / 210 인생머리
+   LAYOUT: 1600×900 무대를 화면에 맞춰 확대, 방향키 한 번 = 한 장면 */
+@font-face{font-family:"G210";src:url(assets/g210.woff) format("woff");font-display:block}
+:root{--kraft:#e7d3ae;--paper:#fffaf0;--ink:#3b2a1e;--soft:#8a6f55;--mari:#f29a2e;--mari2:#d9741a;--q:#b4410f;--sea:#cfe3dc;--land:#f7e9cb;--line:#b8915e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#2b211a;overflow:hidden;user-select:none;-webkit-user-select:none}
+body{word-break:keep-all;font-family:"G210","Gowun Dodum","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink)}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:var(--sea)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.vlink{display:flex;flex-direction:column;align-items:center;gap:12px;padding:30px 54px;background:#f29a2e;color:#2a1d12;border-radius:16px;font-size:42px;text-decoration:none;pointer-events:auto;box-shadow:0 8px 22px rgba(0,0,0,.35)}.vlink small{font-size:22px;color:#4a3420}.vlink:hover{background:#f7b25a}.page.big .ph.empty.lnk{border-style:solid;border-color:#5a4836}
+</style>
+</head>
+<body tabindex="-1" style="outline:none">
+<div id="stage">
+
+<style>
+#map,#ov{position:absolute;inset:0;width:1600px;height:900px}
+#map .land{fill:var(--land);stroke:var(--line);stroke-width:1.1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#map .mx{fill:#f8d59a;stroke:#c9803a;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+body.noHL #map .es,body.noHL #map .mx{fill:var(--land);stroke:none}body.noHL #map .michS{opacity:0}
+#map .es,#map .mx,#map .michS{transition:fill .5s,opacity .5s}
+#map .es{fill:#f8c06f;stroke:#c9803a;stroke-width:1.6;vector-effect:non-scaling-stroke}
+#map .michS{fill:var(--mari);stroke:#b3561a;stroke-width:1.6;vector-effect:non-scaling-stroke}
+#map .michBig{fill:#fde2b0;stroke:#c9741f;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#map .michShadow{fill:#9b7a52;opacity:.25}
+#map .tree{fill:#9cb87a;stroke:#5f7d45;stroke-width:1.2;vector-effect:non-scaling-stroke}#map .hill{fill:none;stroke:#c9a470;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linecap:round}
+#map .lake{fill:#a9d3d0;stroke:#6da5a6;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#ov .route{fill:none;stroke:var(--q);stroke-width:4;stroke-dasharray:2 10;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#ov .trail{fill:none;stroke:#c2621b;stroke-width:4;stroke-dasharray:1 11;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.85}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* 지도 위 글자·핀 */
+#lbl{position:absolute;inset:0;pointer-events:none}
+#attr{position:absolute;right:30px;bottom:44px;font:13px/1 'Malgun Gothic',sans-serif;color:#8a6f55;opacity:.8}
+.pl{position:absolute;transform:translate(-50%,-50%);transition:opacity .45s;white-space:nowrap;opacity:0}
+.pl.on{opacity:1}
+.pl .dot{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:4px solid var(--q);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.pl .dot.grey{border-color:#8a6f55}
+.pl .t{position:absolute;left:50%;top:50%;font-size:34px;color:var(--ink);text-shadow:0 0 6px #fff8e6,0 0 3px #fff8e6,0 0 2px #fff8e6}
+.pl .t small{display:block;font-size:24px;color:var(--soft)}
+.pl.card .t{background:rgba(255,250,240,.92);padding:4px 14px 6px;border-radius:8px;box-shadow:0 3px 8px rgba(60,35,10,.18);text-shadow:none}
+.pl.big .t{font-size:54px;color:#8c3a0c;transform:translate(-50%,-50%)}
+.pl.sea .t{font-size:30px;color:#4f8582;font-style:italic;transform:translate(-50%,-50%);letter-spacing:.2em;text-shadow:none}
+.pl.cont .t{font-size:34px;color:#7a6650;letter-spacing:.35em;transform:translate(-50%,-50%);text-shadow:0 0 6px #fff8e6,0 0 3px #fff8e6}
+.pl.arr .t{transform:translate(-50%,-50%) rotate(var(--rot,0deg));line-height:0}
+.pl.year .t{font-size:34px;color:var(--q);transform:translate(-50%,-50%)}
+.pl.r .t{transform:translate(22px,-50%)} .pl.l .t{transform:translate(calc(-100% - 48px),-30%);text-align:right}
+.pl.rr .t{transform:translate(52px,-30%)}
+.pl.u .t{transform:translate(-50%,calc(-100% - 16px));text-align:center} .pl.d .t{transform:translate(-50%,16px);text-align:center}
+.stamp{position:absolute;transform:translate(-50%,-50%) rotate(-8deg) scale(1.6);opacity:0;border:4px solid var(--q);color:var(--q);border-radius:10px;padding:4px 14px;font-size:30px;background:rgba(255,250,240,.75);transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.stamp.on{opacity:.92;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}
+#ship{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;opacity:0;transition:opacity .3s}
+/* 여행자 */
+#trav{position:absolute;width:78px;height:104px;margin:-98px 0 0 -39px;opacity:0;transition:opacity .25s}
+#trav.on{opacity:1}
+#trav svg{width:100%;height:100%;overflow:visible}
+#trav .bob{transform-origin:39px 100px}
+#trav.walk .bob{animation:bob .32s ease-in-out infinite alternate}
+#trav.walk .legL{animation:legL .32s ease-in-out infinite alternate}
+#trav.walk .legR{animation:legL .32s ease-in-out infinite alternate-reverse}
+#trav.drop .bob{animation:drop .7s cubic-bezier(.3,0,.4,1) both}
+@keyframes bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
+@keyframes legL{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+@keyframes drop{0%{transform:translateY(-260px)}62%{transform:translateY(0) scaleY(.86)}80%{transform:translateY(-16px)}100%{transform:none}}
+#trav.flip svg{transform:scaleX(-1)}
+</style>
+<svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3184 1791" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="waves" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M2 14q8-7 16 0t16 0" fill="none" stroke="#b5d3cb" stroke-width="1.2" vector-effect="non-scaling-stroke"/></pattern>
+    <clipPath id="mxClip"><path id="mxClipPath"/></clipPath>
+  </defs>
+  <rect x="-4000" y="-4000" width="12000" height="12000" fill="#cfe3dc"/>
+  <g id="lyrWorld">
+    <path id="pLand" class="land" fill-rule="evenodd"/>
+    <path id="pEs" class="es"/>
+    <path id="pMx" class="mx"/>
+    <path id="pMichS" class="michS" clip-path="url(#mxClip)"/>
+  </g>
+  <g id="lyrMich" opacity="0">
+    <path id="pMichShadow" class="michShadow"/>
+    <path id="pMichBig" class="michBig"/>
+    <path id="pCuitzeo" class="lake"/>
+    <path id="pPatz" class="lake"/>
+    <g id="trees"></g>
+  </g>
+</svg>
+<svg id="ov" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3184 1791" preserveAspectRatio="xMidYMid slice">
+  <path id="rWorld" class="route"/><path id="rCentral" class="route"/>
+  <path id="tr1" class="trail"/><path id="tr2" class="trail"/>
+</svg>
+<div class="grain"></div>
+<div id="attr">지도 자료: © OpenStreetMap 기여자 · Paintmaps (dl-de/by-2-0)</div>
+<div id="lbl">
+  <svg id="ship" viewBox="0 0 54 54"><path d="M8 32h38l-6 10H14z" fill="#8c5a32" stroke="#4b2e17" stroke-width="2"/><path d="M27 6v26" stroke="#4b2e17" stroke-width="2.5"/><path d="M27 8l15 20H27z" fill="#fff8e6" stroke="#4b2e17" stroke-width="2"/><path d="M26 10L14 28h12z" fill="#ffe2b3" stroke="#4b2e17" stroke-width="2"/><path d="M27 6l9 3-9 3z" fill="#c2410c"/></svg>
+  <div id="trav">
+    <svg viewBox="0 0 78 104">
+      <ellipse cx="39" cy="100" rx="20" ry="5" fill="#000" opacity=".18"/>
+      <g class="bob">
+        <rect class="legL" x="27" y="80" width="9" height="16" rx="4.5" fill="#6b4a33"/>
+        <rect class="legR" x="42" y="80" width="9" height="16" rx="4.5" fill="#6b4a33"/>
+        <rect x="47" y="48" width="20" height="28" rx="8" fill="#f29a2e" stroke="#7a3d10" stroke-width="2.5"/>
+        <path d="M51 56h12" stroke="#7a3d10" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="39" cy="68" rx="19" ry="19" fill="#5a8f86" stroke="#2f4f4a" stroke-width="2.5"/>
+        <path d="M30 56q9 6 18 0" fill="none" stroke="#fff3d6" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="39" cy="38" r="17" fill="#f6d2ad" stroke="#7a4a2b" stroke-width="2.5"/>
+        <circle cx="33" cy="40" r="2.4" fill="#3b2a1e"/><circle cx="45" cy="40" r="2.4" fill="#3b2a1e"/>
+        <path d="M35 46q4 3 8 0" fill="none" stroke="#3b2a1e" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="29" cy="45" r="3" fill="#f29a8a" opacity=".7"/><circle cx="49" cy="45" r="3" fill="#f29a8a" opacity=".7"/>
+        <ellipse cx="39" cy="26" rx="27" ry="7" fill="#f2cf73" stroke="#8a6420" stroke-width="2.5"/>
+        <path d="M27 25q0-15 12-15t12 15z" fill="#f2cf73" stroke="#8a6420" stroke-width="2.5"/>
+        <path d="M27.5 22.5h23" stroke="#e8761f" stroke-width="4"/>
+        <circle cx="49" cy="20" r="4" fill="#f29a2e" stroke="#b3561a" stroke-width="1.5"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<style>
+/* 일지 장면 */
+.page{position:absolute;left:90px;top:56px;width:1420px;height:790px;background:var(--paper);border-radius:6px;box-shadow:0 18px 40px rgba(60,35,10,.35),0 2px 0 #e4d3b3;
+ transform:translateY(24px) rotate(-.5deg);opacity:0;visibility:hidden;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.3,1),visibility 0s .45s;padding:46px 70px 40px 110px;display:flex;flex-direction:column}
+.page.on{opacity:1;visibility:visible;transform:rotate(-.5deg);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.3,1),visibility 0s}
+.page::before{content:"";position:absolute;left:34px;top:30px;bottom:30px;width:22px;background:radial-gradient(circle at 11px 11px,#c9b28c 0 6px,transparent 7px) 0 0/22px 46px repeat-y}
+.page::after{content:"";position:absolute;left:78px;top:0;bottom:0;border-left:2px solid #f3c9a4}
+.hd{font-size:34px;color:var(--soft);display:flex;align-items:center;gap:14px;min-height:46px}
+.hd b{color:var(--ink);font-weight:400;font-size:40px}
+.hd .pin{width:30px;height:30px;flex:none}
+.q{font-size:56px;color:var(--q);text-align:center;line-height:1.25;margin-top:auto;text-wrap:balance;transition:opacity .4s,transform .4s}
+.q.top{margin-top:4px;margin-bottom:0}
+.q.hide{opacity:0;transform:translateY(10px)}
+.pics{flex:1;min-height:0;display:flex;gap:46px;align-items:center;justify-content:center;padding:18px 0}
+.ph{position:relative;background:#fff;padding:12px 12px 14px;box-shadow:0 8px 20px rgba(70,40,10,.25);max-height:100%}
+.ph img,.ph video{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.ph::before,.ph::after{content:"";position:absolute;width:110px;height:30px;background:rgba(242,154,46,.55);top:-14px}
+.ph::before{left:-22px;transform:rotate(-24deg)}.ph::after{right:-22px;transform:rotate(22deg);background:rgba(120,170,160,.5)}
+.ph.r1{transform:rotate(-1.6deg)}.ph.r2{transform:rotate(1.4deg)}
+/* 사진 크게 보기 장면 */
+.page.big{left:0;top:0;width:1600px;height:900px;border-radius:0;background:#241c16;padding:14px 40px 14px;box-shadow:none;transform:translateY(16px)}
+.page.big.on{transform:none}
+.page.big::before,.page.big::after{display:none}
+.page.big .hd{color:#d9c4a3;min-height:40px}.page.big .hd b{color:#f6e2bf;font-size:34px}
+.bigRow{flex:1;min-height:0;display:flex;gap:44px;align-items:center;justify-content:center}
+.page.big .pics{height:100%;flex:1;min-width:0;padding:6px 0;gap:26px}
+.page.big .ph{background:none;padding:0;box-shadow:none;height:100%;width:100%;display:flex;align-items:center;justify-content:center;max-width:100%}
+.page.big .ph::before,.page.big .ph::after{display:none}
+.page.big .ph img,.page.big .ph video{width:100%;height:100%;max-height:100%;max-width:100%;object-fit:contain}
+.page.big .ph.empty{background:#3a2e24;color:#bba;min-width:600px}
+.page.big .q{color:#fff3df;font-size:44px;margin-top:8px}
+.page.big .q:empty{display:none}
+.bigSide{width:290px;flex:none;text-align:center;color:#f6e7cf;transition:opacity .4s}
+.bigSide .s1{font-size:40px;color:#f2b36b}.bigSide .s2{font-size:56px;margin:6px 0 12px}
+.page.big .chip{background:transparent;color:#f6e2bf;border-color:#f29a2e;font-size:30px}
+.bigChip{text-align:center;transition:opacity .4s}
+.bigSide.hide,.bigChip.hide{opacity:0}
+.page.big .credit{position:absolute;right:26px;bottom:6px;font-size:15px;color:#a8977f}
+.gone{display:none!important}
+.page.big.fill{padding:0;background:var(--sea)}
+.page.big.fill .bigRow{height:100%}
+.page.big.fill .pics{padding:0}
+.page.big.fill .q{position:absolute;top:30px;left:50%;transform:translateX(-50%) rotate(-.6deg);background:var(--paper);color:var(--q);padding:14px 44px;font-size:44px;border-radius:6px;box-shadow:0 8px 20px rgba(60,35,10,.28);margin:0;white-space:nowrap;z-index:3}
+.page.big.fill .q.hide{opacity:0}
+.term{text-align:center;transition:opacity .4s;margin-top:6px}
+.term span{display:inline-block;padding:8px 30px;border:3px solid var(--mari);border-radius:40px;font-size:40px;color:#fff3df;background:rgba(242,154,46,.18)}
+.term.hide,.page.big figcaption.hide{opacity:0}
+.tags{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;background:var(--paper);border-radius:8px;padding:12px 26px;box-shadow:0 8px 20px rgba(0,0,0,.35);text-align:center;transition:opacity .4s,transform .4s}
+.tag b{display:block;font-weight:400;font-size:28px;color:var(--soft)}
+.tag span{font-size:40px;color:var(--q)}
+.tag.hide{opacity:0;transform:translateY(10px)}
+.page.big .ph.cap{flex-direction:column;gap:8px}
+.page.big .ph.cap img{height:calc(100% - 70px)!important;width:100%}
+.page.big .ph.cap.empty{justify-content:center}
+.page.big figcaption{color:#cbb89c;font-size:17px;line-height:1.35;text-align:center;white-space:pre-line;flex:none}
+.page.big .ph.empty{border:3px dashed #8a7458;font-size:30px;color:#d9c4a3;text-align:center;padding:20px;height:100%;flex:1;white-space:pre-line}
+.q.aq{font-size:40px;margin-top:10px}
+.chip{display:inline-block;margin:14px auto 0;padding:6px 22px;border:3px dashed var(--mari);border-radius:40px;font-size:34px;color:#8c3a0c;background:#fff4e0}
+.cap{font-size:26px;color:var(--soft);text-align:center;margin-top:8px}
+/* 표지 */
+.page.coverPage{justify-content:center;align-items:center;text-align:center;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='44'%3E%3Cpath d='M0 43.5h60' stroke='%23f1e2c8' stroke-width='1.5'/%3E%3C/svg%3E")}
+.page.coverPage h1{font-weight:400;font-size:104px;line-height:1.1;margin:0;color:var(--ink)}
+.page.coverPage h1 em{font-style:normal;color:var(--mari2)}
+.page.coverPage .sub{font-size:44px;color:var(--soft);margin-top:26px}
+.page.coverPage .sub span{color:var(--q)}
+.page.coverPage .date{position:absolute;right:120px;top:90px;transform:rotate(9deg);border:5px solid var(--q);color:var(--q);border-radius:50%;width:190px;height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;line-height:1.2;opacity:.85}
+.page.coverPage .date b{font-weight:400;font-size:17px;margin-top:4px;white-space:nowrap}
+.flower{position:absolute;width:150px}
+/* 인터뷰 */
+.quote{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px;padding:0 40px}
+.quote p{margin:0;font-size:44px;line-height:1.5;text-align:center;text-wrap:balance}
+.quote p::before{content:"“";color:var(--mari);font-size:70px;line-height:0;vertical-align:-24px;margin-right:6px}
+.quote p::after{content:"”";color:var(--mari);font-size:70px;line-height:0;vertical-align:-24px;margin-left:6px}
+.src{font-size:20px;color:var(--soft);text-align:right}
+/* 십자가 강조 */
+.ring{position:absolute;border:7px solid var(--q);border-radius:50%;transform:translate(-50%,-50%) scale(1.6);opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.3,1.5,.5,1);box-shadow:0 0 0 3px rgba(255,255,255,.7)}
+.ring.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+/* 타임라인 */
+.tl{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;align-items:start;position:relative;padding:120px 10px 0}
+.tl::before{content:"";position:absolute;left:12%;right:12%;top:164px;border-top:4px dotted var(--mari)}
+.ev{text-align:center;position:relative}
+.ev .n{width:92px;height:92px;margin:0 auto 18px;border-radius:50%;background:var(--mari);color:#fff;font-size:38px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px #fde3bd}
+.ev h3{font-weight:400;font-size:44px;margin:0 0 8px}
+.ev p{margin:0;font-size:29px;color:var(--soft);line-height:1.35}
+.ev small{display:block;font-size:22px;margin-top:6px;color:#a08566}
+/* 질문 띠(지도 장면) */
+.banner{position:absolute;left:50%;top:34px;transform:translate(-50%,-14px) rotate(-.6deg);background:var(--paper);padding:16px 44px;border-radius:6px;box-shadow:0 8px 20px rgba(60,35,10,.28);font-size:50px;color:var(--q);opacity:0;transition:opacity .35s,transform .45s;white-space:nowrap}
+.banner.small{font-size:36px;max-width:980px;white-space:normal;text-align:center;line-height:1.3}
+.banner.on{opacity:1;transform:translate(-50%,0) rotate(-.6deg)}
+.banner::before{content:"";position:absolute;left:50%;top:-14px;width:120px;height:28px;margin-left:-60px;background:rgba(242,154,46,.55);transform:rotate(-3deg)}
+#final{position:absolute;left:57%;bottom:60px;width:1040px;transform:translate(-50%,20px) rotate(-.8deg);background:var(--paper);padding:34px 56px;border-radius:8px;box-shadow:0 14px 30px rgba(60,35,10,.32);text-align:center;opacity:0;transition:opacity .45s,transform .5s}
+#final.on{opacity:1;transform:translate(-50%,0) rotate(-.8deg)}
+#final p{margin:0;font-size:56px;line-height:1.3;color:var(--q);text-wrap:balance}
+#final::before{content:"";position:absolute;left:60px;top:-16px;width:130px;height:30px;background:rgba(120,170,160,.55);transform:rotate(-6deg)}
+#final::after{content:"";position:absolute;right:60px;top:-16px;width:130px;height:30px;background:rgba(242,154,46,.55);transform:rotate(5deg)}
+</style>
+
+<div id="pages"></div>
+
+<div class="banner" id="banner"></div>
+<div id="final"><p id="finalP"></p></div>
+
+<style>
+/* 발표자 메모 · 진행 표시 · 도움말 */
+#memo{position:absolute;left:18px;bottom:16px;max-width:300px;background:#fff3b0;color:#6b5434;font-size:17px;line-height:1.32;padding:12px 18px 14px;transform:rotate(-1.5deg);box-shadow:0 6px 14px rgba(60,40,10,.25);white-space:pre-line;transition:opacity .3s;z-index:5}
+#memo::before{content:"메모";display:block;font-size:16px;color:#b08d4e;margin-bottom:2px}
+#memo.off,body.nomemo #memo{opacity:0}
+#memo{display:none!important}
+body.vbig .page.on{left:0;top:0;width:1600px;height:900px;transform:none;border-radius:0;background:#000;padding:0;z-index:30;box-shadow:none;transition:none}
+body.vbig .page.on::before,body.vbig .page.on::after{display:none}
+body.vbig .page.on>*:not(.pics):not(.vbar){display:none!important}
+body.vbig .page.on .pics{padding:0;margin:0;width:100%;flex:1}
+body.vbig .page.on .ph{transform:none;padding:0;background:#000;box-shadow:none;width:100%;height:100%!important}
+body.vbig .page.on .ph::before,body.vbig .page.on .ph::after{display:none}
+body.vbig .page.on video{width:100%;height:100%!important;object-fit:contain;display:block}
+body.vbig .page.on .vbar{width:100%;margin:0;padding:12px 40px;box-sizing:border-box;background:#111}
+body.vbig .page.on .vbar .vb-t{color:#ddd}
+.vbar button.vb-big{background:var(--q);font-size:26px}
+
+#prog{position:absolute;right:26px;bottom:20px;display:flex;gap:7px;z-index:5;opacity:.75}
+#prog i{width:9px;height:9px;border-radius:50%;background:#c9ad85}
+#prog i.done{background:var(--mari2)}#prog i.now{background:var(--q);transform:scale(1.5)}
+#grid{position:absolute;inset:0;background:rgba(43,33,26,.72);display:none;z-index:10;overflow:auto;padding:40px 60px}
+#grid.on{display:block}
+#grid .gw{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+#grid button{border:0;padding:0;background:var(--paper);border-radius:8px;overflow:hidden;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+#grid button.now{outline:6px solid var(--mari)}
+#grid .th{height:150px;background:var(--land) center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:56px;color:var(--line)}
+#grid .th.map{background-color:var(--sea)}
+#grid .nm{padding:8px 12px 10px;font-size:22px;line-height:1.25;height:64px;overflow:hidden}
+#grid .nm b{color:var(--q);font-weight:400;margin-right:6px}
+#help{position:absolute;inset:0;background:rgba(43,33,26,.55);display:none;align-items:center;justify-content:center;z-index:9}
+#help.on{display:flex}
+#help div{background:var(--paper);padding:40px 56px;border-radius:10px;font-size:30px;line-height:1.7;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+#help b{display:inline-block;min-width:150px;color:var(--q);font-weight:400}
+#nav{position:absolute;right:20px;bottom:44px;display:flex;gap:10px;z-index:6;opacity:0;transition:opacity .3s}
+#nav:hover,#nav:focus-within{opacity:1}
+@media (hover:none){#nav{opacity:.85}}
+#nav button{width:64px;height:64px;border-radius:50%;border:0;background:rgba(255,250,240,.9);color:var(--q);font-size:30px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.2);font-family:inherit}
+</style>
+
+<style>
+.pre{white-space:pre-line}
+.rs{display:none;position:absolute;right:-14px;bottom:-14px;width:30px;height:30px;border-radius:50%;background:var(--mari);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);cursor:nwse-resize;z-index:3}
+body.editing .ph .rs{display:block}
+body.editing .ph:not(.empty){cursor:move;touch-action:none}
+.vbar{display:flex;align-items:center;gap:14px;margin:6px auto 0;width:70%;font-family:system-ui,sans-serif}
+.vbar button{width:52px;height:52px;border-radius:50%;border:0;background:var(--mari);color:#fff;font-size:22px;cursor:pointer;flex:none}
+.vbar input{flex:1;accent-color:var(--q);height:28px;cursor:pointer}
+.vbar .vb-t{font-size:20px;color:var(--soft);min-width:110px;text-align:right}
+.ev{transition:opacity .45s,transform .45s}.ev.hide{opacity:0;transform:translateY(14px)}
+.ph.intro{animation:cardIn 1s cubic-bezier(.2,.8,.25,1) both}
+@keyframes cardIn{0%{transform:translate(-62%,48%) scale(.3) rotate(-10deg);opacity:.2}35%{opacity:1}100%{transform:rotate(1.4deg) scale(1)}}
+#chap{position:absolute;right:90px;top:20px;z-index:6;background:#fffaf0;border-left:8px solid var(--mari);padding:8px 18px 9px;font-size:26px;color:#7a5634;box-shadow:0 4px 10px rgba(60,35,10,.2);transform:rotate(1deg);opacity:0;transition:opacity .35s}
+#chap.on{opacity:1}
+body.editing #chap{opacity:1}
+.banner:not(.on),#final:not(.on),.page:not(.on){pointer-events:none}
+.ph.empty{width:520px;height:100%;display:flex;align-items:center;justify-content:center;border:4px dashed #e2c9a0;background:#fffdf7;color:#b49770;font-size:30px}
+/* 편집 모드 */
+#editBtn{position:absolute;right:18px;top:16px;z-index:8;width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,250,240,.85);font-size:26px;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.18);display:none;color:var(--q)}
+#bGrid{position:absolute;left:18px;top:16px;z-index:11;width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,250,240,.9);font-size:28px;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.18);color:var(--q);opacity:.6;font-family:inherit}#bGrid:hover{opacity:1}body.editing #bGrid{display:none}
+#editBtn.show{display:block;opacity:.35}#editBtn.show:hover,body.editing #editBtn{opacity:1}
+body.editing [data-f]{outline:2px dashed rgba(242,154,46,.8);outline-offset:4px;border-radius:4px;cursor:text;min-width:40px}
+body.editing [data-f]:focus{outline:3px solid var(--mari);background:rgba(255,243,200,.5)}
+body.editing .ph img,body.editing .ph video,body.editing .ph.empty{cursor:pointer}
+body.editing .ph:hover::after{content:"끌기: 옮기기 · 누르기: 사진 바꾸기";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;height:auto;padding:10px 22px;background:rgba(43,33,26,.8);color:#fff;font-size:26px;border-radius:30px;right:auto}
+#edPanel{position:absolute;left:0;right:0;bottom:0;z-index:7;background:rgba(43,33,26,.92);color:#fff;padding:12px 18px 14px;display:none;font-size:20px}
+body.editing #edPanel{display:block}
+body.editing #memo{bottom:150px}
+body.editing .page.on{transform:translateY(-58px) scale(.86) rotate(-.5deg)}
+body.editing #final{bottom:150px}
+body.editing #prog,body.editing #nav,body.editing #attr{display:none}
+#edTop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+#edTop button,#edList button{font-family:inherit;font-size:20px;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;background:#fff5e2;color:#5a3b1c}
+#edTop button.warn{background:#f6c3b0;color:#7a1f0a}
+#edTop .sp{flex:1}
+#edStat{color:#f7d9a6;font-size:18px}
+#edList{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+#edList button{flex:none;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#6b5442;color:#fff}
+#edList button.map{background:#3f6b66}
+#edList button.now{background:var(--mari);color:#3b2a1e}
+</style>
+<button id="editBtn" aria-label="편집">✏️</button><button id="bGrid" aria-label="장면 목록" title="장면 목록 (G)">▦</button>
+<div id="edPanel">
+  <div id="edTop">
+    <b style="color:var(--mari)">편집 모드</b>
+    <button id="edPrevS">◀ 이전 장면</button><button id="edNextS">다음 장면 ▶</button>
+    <button id="edUp">← 앞으로 옮기기</button><button id="edDown">뒤로 옮기기 →</button>
+    <button id="edAdd">＋ 사진 장면 추가</button><button id="edDup">복제</button><button id="edPos">사진 위치 원래대로</button><button id="edDel" class="warn">삭제</button>
+    <span class="sp"></span><span id="edStat"></span>
+    <button id="edExport" style="display:none">파일로 저장</button><button id="edImport" style="display:none">파일 불러오기</button><input type="file" id="edImpFile" accept=".json,application/json" style="display:none"><button id="edReset" class="warn">처음 상태로</button><button id="edDone">편집 끝</button>
+  </div>
+  <div id="edList"></div>
+</div>
+<input type="file" id="edFile" accept="image/*" style="display:none">
+<div id="chap"></div><div id="memo"></div>
+<div id="prog"></div>
+<div id="grid"><div class="gw"></div></div>
+<div id="nav"><button id="bPrev" aria-label="이전">◀</button><button id="bNext" aria-label="다음">▶</button></div>
+<div id="help"><div>
+  <b>→ ↓ 스페이스</b> 다음<br>
+  <b>← ↑</b> 이전<br>
+  <b>F</b> 전체 화면 &nbsp; <b>V</b> 영상 크게 보기·작게 (Esc)<br>
+  <b>P</b> 영상 멈춤·재생 &nbsp; <b>R</b> 영상 처음으로<br>
+  <b>1–9</b> 지도 장면으로 바로가기 (1 = 처음)<br>
+  <b>G</b> 장면 목록 (눌러서 바로 이동)<br>
+  <b>E</b> 편집 모드 켜기·끄기
+  <b>Home</b> 처음으로 &nbsp; <b>H</b> 이 도움말 닫기
+</div></div>
+</div>
+
+<script>
+window.GEO={"W":3184,"H":1310,"land":"M3066,1308L3066,1309L3084,1309L3084,1308ZM2847,1288L2850,1309L2866,1309L2867,1305L2874,1298L2876,1298L2876,1293L2862,1291L2860,1295L2857,1295L2854,1293L2854,1289ZM2833,1287L2824,1288L2822,1296L2823,1309L2826,1309L2828,1301L2832,1294ZM1536,1175L1536,1177L1540,1177L1541,1179L1544,1179L1544,1175ZM1443,1165L1443,1167L1449,1167L1449,1165ZM2576,1157L2576,1159L2579,1160L2579,1157ZM1519,1151L1519,1153L1524,1154L1524,1158L1527,1157L1527,1151ZM1508,1151L1508,1153L1513,1153L1513,1151ZM1493,1151L1493,1153L1502,1153L1502,1151ZM1382,1150L1381,1153L1384,1153L1384,1150ZM1425,1150L1427,1154L1432,1154L1430,1150L1428,1149ZM1442,1145L1442,1147L1447,1147L1447,1145ZM1467,1143L1467,1145L1472,1145L1472,1143ZM1488,1139L1488,1145L1498,1146L1498,1144L1492,1144L1491,1139ZM1498,1135L1493,1136L1493,1138L1498,1137ZM1461,1134L1461,1136L1467,1138L1466,1135ZM1365,1131L1365,1135L1368,1135L1368,1131ZM1265,1128L1260,1129L1261,1134L1263,1134L1265,1131ZM1465,1126L1465,1128L1468,1129L1468,1127ZM1417,1125L1417,1127L1420,1128L1424,1127L1428,1128L1430,1130L1430,1133L1432,1133L1432,1128L1429,1125L1424,1126ZM1401,1125L1400,1132L1405,1132L1406,1125ZM1384,1122L1384,1128L1387,1128L1389,1131L1394,1132L1394,1129L1388,1128L1387,1122ZM1343,1119L1343,1121L1346,1122L1346,1119ZM1077,1222L1077,1224L1080,1226L1087,1224L1088,1227L1090,1228L1091,1236L1100,1235L1103,1232L1109,1230L1109,1228L1105,1224L1106,1214L1119,1207L1119,1203L1116,1201L1116,1199L1124,1194L1135,1196L1138,1199L1137,1208L1146,1212L1149,1215L1151,1226L1159,1235L1159,1238L1161,1238L1164,1241L1164,1244L1173,1245L1173,1250L1170,1254L1170,1263L1173,1266L1173,1272L1169,1274L1171,1278L1171,1292L1173,1294L1173,1299L1168,1305L1168,1309L1765,1309L1765,1307L1760,1302L1753,1301L1751,1297L1747,1296L1742,1290L1738,1290L1725,1277L1720,1277L1719,1275L1711,1275L1707,1273L1705,1270L1706,1265L1704,1265L1703,1270L1694,1267L1684,1266L1671,1267L1666,1265L1661,1266L1658,1269L1651,1269L1646,1267L1633,1266L1632,1262L1628,1262L1625,1259L1622,1259L1614,1250L1610,1247L1604,1246L1600,1242L1600,1235L1584,1218L1569,1210L1569,1207L1571,1206L1571,1204L1567,1203L1566,1207L1561,1205L1553,1207L1550,1204L1550,1201L1547,1199L1548,1191L1544,1185L1538,1183L1535,1179L1524,1178L1521,1176L1522,1173L1533,1174L1534,1170L1541,1169L1542,1168L1542,1155L1539,1156L1533,1155L1534,1162L1532,1169L1522,1171L1521,1170L1522,1162L1517,1162L1516,1164L1513,1164L1513,1167L1515,1167L1518,1170L1518,1172L1514,1174L1511,1174L1508,1169L1504,1167L1504,1164L1502,1162L1503,1159L1513,1159L1513,1157L1495,1157L1488,1159L1479,1159L1478,1163L1471,1163L1467,1165L1465,1168L1461,1168L1459,1171L1454,1172L1440,1171L1429,1165L1425,1159L1420,1159L1419,1157L1415,1158L1412,1161L1407,1161L1397,1156L1396,1162L1383,1163L1379,1162L1378,1159L1376,1158L1376,1149L1372,1145L1363,1140L1357,1139L1360,1133L1349,1133L1348,1127L1346,1127L1346,1130L1348,1131L1348,1133L1344,1134L1342,1132L1342,1127L1340,1124L1335,1125L1332,1130L1328,1130L1330,1140L1326,1144L1321,1145L1315,1144L1312,1141L1311,1127L1314,1123L1316,1123L1316,1119L1318,1115L1315,1115L1314,1113L1312,1113L1313,1116L1312,1119L1306,1119L1305,1117L1299,1117L1294,1121L1291,1121L1291,1126L1289,1127L1288,1130L1285,1131L1284,1133L1281,1133L1282,1141L1279,1144L1270,1145L1261,1141L1258,1142L1248,1141L1247,1143L1243,1143L1243,1150L1241,1151L1240,1156L1237,1156L1235,1151L1233,1151L1232,1149L1227,1149L1224,1151L1221,1155L1219,1155L1214,1160L1211,1165L1212,1170L1211,1180L1213,1181L1213,1184L1210,1187L1200,1188L1199,1194L1185,1206L1184,1215L1178,1213L1173,1208L1172,1204L1167,1204L1160,1195L1158,1195L1155,1191L1152,1191L1146,1187L1134,1187L1132,1184L1120,1183L1118,1186L1110,1191L1100,1194L1091,1200L1085,1201L1084,1209L1080,1212L1080,1216ZM1677,1287L1680,1287L1683,1290L1683,1294L1679,1299L1675,1298L1675,1291ZM1507,1222L1509,1224L1507,1235L1504,1241L1500,1245L1498,1245L1493,1240L1494,1237L1498,1236L1498,1233L1496,1231L1496,1226L1498,1224ZM1387,1167L1393,1166L1394,1170L1388,1171ZM1301,1159L1304,1159L1308,1163L1309,1167L1312,1170L1312,1172L1315,1174L1316,1177L1316,1189L1312,1192L1311,1195L1300,1196L1297,1193L1297,1189L1292,1185L1292,1182L1289,1178L1292,1170L1295,1168L1297,1163ZM1544,1080L1543,1084L1546,1084L1546,1080ZM1542,1062L1542,1068L1546,1068L1546,1064ZM2392,1053L2392,1055L2396,1057L2396,1055ZM1031,1040L1031,1043L1036,1045L1036,1041ZM1530,1037L1530,1041L1533,1042L1535,1049L1537,1049L1538,1045L1536,1043L1536,1038ZM1052,1035L1049,1035L1049,1042L1047,1046L1050,1046L1050,1041L1053,1040ZM2411,1029L2411,1032L2413,1032L2414,1029ZM1531,1025L1527,1025L1527,1030L1531,1028ZM930,1025L930,1030L932,1030L932,1025ZM1520,1022L1530,1017L1531,1013L1521,1013ZM2360,1006L2358,1006L2357,1009L2359,1009ZM1511,999L1511,1003L1513,1003L1513,999ZM1454,996L1454,998L1458,998L1458,996ZM1501,992L1501,996L1506,996L1506,992ZM1504,980L1490,983L1490,989L1498,990L1499,984L1501,982L1504,982ZM1461,975L1457,975L1458,980L1451,983L1449,987L1463,987L1463,981L1461,980ZM1188,974L1186,984L1190,986L1194,986L1194,983L1190,982L1190,980L1193,978L1193,975ZM1151,976L1151,979L1155,979L1164,988L1176,988L1180,986L1180,983L1177,980L1175,975L1159,974ZM1229,973L1229,978L1232,978L1232,973ZM1377,972L1376,973L1377,982L1381,982L1381,973ZM1239,971L1239,976L1243,976L1249,981L1251,981L1252,979L1257,980L1262,978L1274,980L1274,975L1259,974L1256,971L1251,972ZM1453,970L1453,974L1455,974L1455,970ZM1391,973L1391,983L1393,983L1394,981L1398,981L1398,979L1402,977L1404,979L1404,985L1412,984L1430,985L1437,979L1437,977L1432,975L1406,974L1405,970ZM1262,941L1262,944L1269,944L1277,949L1275,958L1268,956L1268,958L1272,959L1272,964L1276,964L1281,968L1286,968L1295,971L1296,980L1298,981L1298,983L1296,986L1294,986L1294,988L1296,988L1297,986L1302,986L1303,989L1307,990L1314,981L1314,970L1315,969L1324,970L1342,969L1348,965L1350,957L1358,953L1358,949L1356,946L1348,947L1343,944L1334,944L1329,946L1302,946L1287,940L1279,941L1278,938L1273,940ZM1257,913L1264,913L1267,911L1267,909L1259,909ZM1203,899L1204,904L1208,904L1219,909L1218,904ZM1044,891L1043,900L1046,901L1051,899L1052,896L1049,892ZM1178,889L1178,891L1181,894L1189,897L1189,893ZM1002,870L1002,875L1004,875L1004,870ZM1009,888L1009,891L1012,891L1020,888L1020,885L1022,883L1034,882L1042,874L1044,874L1046,870L1071,871L1074,873L1074,877L1068,879L1068,881L1071,883L1086,884L1087,887L1084,888L1085,891L1090,891L1097,886L1102,886L1105,889L1106,899L1114,899L1120,903L1129,901L1139,902L1139,899L1142,898L1145,902L1147,912L1156,919L1159,918L1173,919L1174,922L1178,925L1178,928L1174,932L1169,934L1166,937L1166,940L1170,940L1172,938L1183,938L1195,936L1210,938L1224,938L1228,935L1242,933L1242,930L1237,930L1230,923L1226,921L1218,921L1213,919L1208,920L1207,917L1210,916L1209,911L1200,911L1196,908L1188,907L1180,903L1172,895L1168,893L1163,894L1162,891L1164,890L1163,887L1161,887L1160,891L1157,891L1154,888L1154,886L1149,885L1148,883L1143,881L1133,880L1132,877L1130,877L1129,879L1125,879L1122,876L1122,873L1116,870L1113,866L1099,865L1095,862L1083,863L1063,860L1057,863L1049,863L1045,865L1016,865L1015,866L1016,876L1012,880L1013,887ZM1108,853L1108,855L1117,860L1131,864L1131,862L1118,855ZM1095,839L1095,843L1097,846L1097,852L1102,853L1102,851L1099,850L1102,839ZM1227,825L1227,833L1231,834L1232,827ZM1057,825L1057,827L1059,827L1060,830L1062,830L1062,828L1060,828L1059,825ZM1093,823L1093,825L1098,826L1098,823ZM1153,811L1153,817L1151,819L1149,827L1153,833L1161,834L1162,824L1156,814L1156,811ZM1112,785L1112,791L1114,791L1114,785ZM1175,776L1175,780L1178,780L1177,776ZM1114,767L1114,774L1116,774L1116,767ZM2529,738L2529,740L2533,740L2533,738ZM2573,737L2573,740L2575,742L2580,741L2580,735L2575,735ZM2558,728L2549,729L2551,736L2556,735ZM2570,727L2568,727L2563,733L2563,737L2566,737L2570,730ZM2534,727L2531,726L2529,731L2532,731ZM380,723L380,727L383,727L382,723ZM2616,719L2613,719L2613,724L2609,728L2609,731L2614,730ZM2523,717L2523,720L2526,720L2526,717ZM2616,699L2614,705L2622,706L2619,699ZM185,581L187,590L190,593L218,594L225,592L223,584L218,586L217,583L210,583L201,585L201,588L198,589L196,585ZM2861,529L2861,533L2865,533L2865,529ZM3130,485L3130,487L3135,487L3135,485ZM2301,437L2300,443L2303,443L2304,437ZM2965,435L2960,437L2960,439L2965,438ZM2988,418L2988,420L2994,420L2995,424L3004,426L3006,424L3006,421L3008,420L3009,415L3003,415L3002,414L3003,409L3001,409L3000,411L2996,411L2993,413L2992,416ZM3019,406L3019,408L3024,408L3028,410L3027,406ZM1288,387L1283,388L1284,392L1287,391ZM3127,366L3127,369L3132,370L3132,368ZM3146,325L3138,325L3131,329L3127,335L3127,342L3131,343L3129,348L3131,349L3132,360L3138,363L3138,368L3140,369L3140,372L3137,373L3133,379L3127,383L3123,383L3122,381L3119,381L3119,390L3123,391L3125,397L3126,405L3124,406L3124,410L3127,411L3127,414L3125,415L3125,422L3123,423L3123,430L3121,431L3121,433L3123,436L3126,436L3128,438L3134,438L3136,436L3137,430L3143,429L3148,430L3150,422L3150,411L3152,410L3149,401L3149,398L3154,394L3151,387L3152,381L3149,374L3145,370L3145,365L3142,363L3142,360L3144,359L3144,349L3148,342L3148,332ZM3168,321L3164,322L3164,324L3168,324ZM1077,246L1077,248L1080,249L1080,246ZM1047,224L1047,226L1052,226L1068,234L1070,234L1072,230L1072,227L1069,227L1067,223L1063,225L1059,223ZM1028,216L1028,221L1032,222L1031,217ZM1468,196L1468,198L1474,200L1474,206L1479,206L1483,211L1490,214L1499,213L1500,218L1502,220L1508,220L1510,211L1513,208L1517,207L1517,205L1492,207L1485,203L1479,205L1477,199L1473,196L1474,190L1472,190ZM1645,175L1643,175L1639,179L1639,181L1642,181ZM137,131L133,130L132,133L128,133L128,136L135,136L137,134ZM2885,104L2878,105L2878,107L2885,106ZM1716,98L1717,102L1719,102L1719,99ZM1467,87L1467,89L1470,92L1479,95L1487,105L1491,106L1496,110L1513,114L1515,116L1526,115L1524,109L1516,106L1508,99L1491,91L1477,89L1474,87ZM1657,28L1644,35L1640,39L1640,43L1635,49L1635,54L1628,59L1628,62L1623,71L1623,74L1617,89L1615,91L1614,99L1607,106L1607,109L1610,111L1610,114L1607,117L1603,117L1601,119L1601,123L1597,129L1597,134L1600,134L1602,138L1597,141L1582,156L1583,165L1584,166L1595,166L1598,164L1613,163L1618,165L1640,167L1656,164L1657,169L1661,170L1669,170L1671,164L1682,166L1683,169L1675,173L1673,179L1669,183L1661,185L1659,187L1660,190L1665,190L1674,188L1679,177L1682,174L1692,172L1695,163L1699,159L1702,159L1705,163L1706,174L1699,191L1702,192L1708,184L1711,184L1712,185L1712,197L1715,196L1723,197L1726,193L1728,179L1732,172L1732,165L1729,165L1726,171L1724,172L1720,171L1719,166L1720,161L1723,157L1723,153L1719,154L1715,161L1715,165L1713,168L1710,168L1706,164L1706,160L1710,154L1710,150L1712,149L1712,146L1717,140L1720,140L1724,135L1724,133L1720,135L1715,134L1714,137L1707,135L1707,125L1705,125L1704,122L1711,116L1712,110L1704,104L1692,105L1689,98L1684,99L1685,105L1682,108L1676,108L1675,107L1676,101L1667,103L1664,99L1659,98L1658,92L1663,89L1663,87L1659,84L1656,84L1654,81L1652,81L1649,87L1641,95L1638,94L1639,83L1646,73L1646,70L1653,60L1653,57L1660,50L1660,47L1662,45L1662,41L1658,41L1655,38L1656,35L1666,35L1668,33L1668,28L1665,28L1663,30L1660,30L1659,28ZM1643,141L1647,142L1647,146L1645,148L1641,147L1641,143ZM1126,10L1124,10L1123,13L1125,13ZM3183,0L3024,0L3023,5L3024,18L3019,20L3023,28L3020,29L3018,27L3014,27L3013,33L3011,35L3006,33L3006,36L2996,43L2989,45L2988,47L2974,49L2969,54L2968,75L2965,82L2959,87L2946,90L2935,96L2936,105L2932,109L2925,110L2921,108L2905,107L2901,102L2902,96L2891,97L2891,108L2894,108L2896,112L2898,128L2897,133L2876,131L2874,135L2869,135L2863,129L2863,126L2852,125L2849,130L2831,131L2830,133L2823,135L2823,141L2828,144L2833,145L2834,150L2831,151L2833,155L2833,160L2836,160L2838,158L2843,158L2845,160L2852,160L2853,163L2858,163L2861,168L2873,170L2875,172L2875,178L2882,178L2883,182L2887,185L2887,187L2884,189L2884,192L2890,198L2891,204L2894,204L2900,207L2902,211L2905,212L2905,215L2907,216L2905,230L2908,231L2908,234L2911,234L2912,236L2914,236L2915,240L2911,241L2910,239L2906,239L2905,261L2903,263L2904,274L2900,296L2896,303L2891,302L2885,308L2875,307L2871,303L2859,305L2857,303L2853,303L2850,301L2843,301L2842,303L2837,303L2836,305L2827,305L2826,303L2820,303L2819,301L2813,302L2810,300L2804,300L2800,297L2797,297L2796,299L2787,300L2767,299L2761,293L2751,293L2747,295L2739,305L2736,307L2729,307L2721,313L2721,318L2725,320L2725,323L2727,325L2727,332L2729,334L2729,340L2731,343L2731,348L2729,349L2729,351L2731,352L2733,367L2735,371L2735,383L2733,387L2733,392L2731,396L2730,406L2728,411L2730,424L2718,430L2718,440L2717,441L2717,444L2722,445L2722,443L2725,440L2729,441L2728,446L2726,448L2723,448L2723,452L2731,449L2734,450L2732,462L2732,483L2730,491L2734,490L2743,491L2748,495L2749,500L2764,509L2769,509L2774,506L2782,506L2795,509L2799,522L2798,530L2792,538L2785,539L2785,547L2793,549L2795,551L2795,556L2792,561L2781,565L2778,568L2775,577L2772,580L2768,580L2768,585L2766,587L2763,587L2762,589L2759,589L2758,591L2746,595L2741,599L2739,599L2735,602L2735,604L2727,612L2727,614L2722,618L2721,630L2709,648L2709,668L2713,672L2714,676L2713,684L2705,695L2705,699L2702,702L2691,702L2691,704L2700,705L2701,710L2698,712L2692,713L2686,712L2677,713L2678,722L2669,731L2668,736L2659,735L2656,737L2640,739L2637,741L2637,743L2632,748L2625,769L2619,775L2610,779L2603,785L2603,790L2595,806L2594,822L2575,841L2572,842L2573,847L2569,851L2569,854L2565,860L2565,865L2561,868L2561,873L2558,880L2550,885L2546,896L2545,909L2549,910L2553,919L2560,924L2564,931L2562,942L2559,943L2558,954L2564,960L2565,968L2567,971L2566,978L2568,981L2570,1004L2566,1007L2557,1010L2553,1014L2552,1020L2557,1021L2557,1029L2551,1030L2551,1032L2556,1032L2557,1037L2551,1049L2541,1060L2541,1064L2547,1070L2549,1076L2552,1077L2553,1087L2551,1089L2551,1099L2549,1101L2545,1101L2545,1103L2548,1102L2551,1103L2551,1119L2556,1120L2560,1124L2561,1130L2564,1130L2567,1134L2577,1134L2579,1137L2578,1143L2583,1145L2586,1152L2591,1153L2596,1152L2597,1153L2597,1156L2600,1157L2599,1162L2601,1162L2604,1166L2611,1170L2613,1173L2612,1176L2605,1175L2604,1182L2605,1183L2616,1182L2623,1187L2624,1197L2627,1196L2631,1197L2632,1204L2631,1209L2633,1212L2636,1212L2638,1214L2639,1221L2644,1225L2644,1230L2646,1230L2649,1233L2652,1233L2664,1238L2669,1242L2669,1244L2672,1244L2677,1249L2677,1253L2680,1253L2685,1256L2689,1262L2689,1272L2691,1274L2695,1274L2695,1268L2693,1266L2693,1263L2699,1262L2704,1266L2704,1269L2702,1272L2703,1277L2722,1279L2723,1280L2722,1291L2725,1291L2726,1286L2728,1284L2731,1284L2733,1287L2733,1290L2736,1292L2756,1300L2759,1303L2759,1307L2761,1307L2760,1303L2761,1300L2770,1297L2774,1294L2788,1290L2795,1286L2805,1284L2816,1284L2828,1281L2833,1282L2841,1281L2844,1283L2847,1282L2858,1283L2860,1286L2872,1286L2880,1288L2883,1292L2892,1289L2894,1286L2898,1285L2902,1289L2903,1292L2910,1291L2910,1283L2915,1279L2924,1281L2930,1274L2937,1274L2937,1271L2939,1268L2951,1269L2952,1274L2954,1274L2955,1267L2959,1262L2971,1263L2971,1259L2975,1256L2984,1256L2984,1254L2987,1253L2988,1255L2991,1255L2993,1257L2993,1261L2995,1261L2996,1254L3020,1253L3028,1256L3041,1256L3047,1260L3047,1265L3045,1270L3049,1271L3051,1276L3054,1279L3054,1282L3059,1294L3068,1302L3075,1303L3085,1302L3091,1299L3099,1300L3110,1297L3120,1297L3120,1293L3124,1292L3125,1297L3134,1298L3135,1303L3137,1305L3137,1309L3183,1309L3183,589L3181,588L3180,581L3177,581L3176,587L3168,584L3165,581L3166,565L3168,563L3171,563L3176,558L3181,547L3183,546L3183,542L3181,541L3181,539L3183,538L3183,533L3179,533L3178,529L3173,529L3169,522L3170,511L3177,508L3179,502L3183,499L3183,486L3174,487L3165,491L3158,491L3147,487L3145,481L3141,479L3141,486L3139,487L3139,492L3135,495L3127,494L3126,497L3118,497L3112,500L3108,499L3108,495L3102,495L3099,493L3097,493L3096,497L3088,497L3086,495L3076,493L3074,498L3068,500L3062,499L3056,505L3049,505L3043,499L3020,497L3016,500L3008,500L2999,506L2989,507L2988,505L2983,505L2982,507L2979,508L2957,509L2953,511L2952,513L2944,517L2941,517L2933,525L2932,529L2926,529L2925,527L2921,527L2919,531L2908,532L2905,535L2905,539L2901,543L2898,543L2894,547L2891,547L2890,549L2883,549L2882,545L2875,545L2874,549L2869,549L2866,543L2871,539L2870,536L2868,536L2867,539L2864,539L2863,542L2858,546L2851,546L2848,544L2842,544L2839,546L2833,547L2824,546L2819,543L2810,534L2811,523L2816,522L2816,518L2809,517L2810,513L2816,508L2827,506L2829,502L2833,501L2866,500L2870,502L2873,498L2880,498L2884,500L2888,495L2889,487L2893,482L2896,482L2900,477L2909,478L2911,476L2914,476L2914,467L2916,466L2916,461L2918,460L2918,458L2920,457L2920,455L2924,450L2928,450L2931,446L2934,445L2934,442L2931,442L2925,434L2924,419L2926,418L2926,414L2932,408L2932,404L2940,396L2940,393L2943,390L2948,388L2949,386L2948,381L2951,376L2954,374L2960,374L2961,372L2964,372L2965,370L2975,370L2976,375L2979,375L2981,367L2983,365L2987,365L2987,362L2990,359L2994,361L2994,364L2998,362L2997,354L3004,348L3002,339L3006,338L3007,334L3010,333L3010,331L3003,332L3000,330L2999,327L3000,313L3005,307L3010,306L3014,301L3020,298L3026,298L3028,300L3035,300L3037,303L3051,304L3057,310L3061,310L3064,312L3070,312L3071,314L3076,314L3077,310L3082,310L3084,302L3088,301L3091,298L3094,298L3095,294L3099,294L3101,296L3101,299L3106,298L3104,291L3114,288L3118,280L3122,278L3126,272L3128,272L3129,270L3134,270L3135,272L3139,272L3145,276L3149,276L3151,280L3155,282L3163,283L3167,292L3167,300L3171,304L3172,316L3176,316L3178,321L3183,323ZM2921,1248L2928,1247L2929,1251L2924,1252L2921,1250ZM2927,1219L2930,1219L2931,1221L2936,1221L2938,1223L2938,1232L2936,1235L2933,1235L2931,1233L2930,1228L2928,1227L2926,1222ZM2912,1209L2916,1208L2921,1214L2924,1215L2923,1218L2918,1217L2912,1212ZM2876,1211L2878,1207L2881,1208L2879,1212ZM3075,1174L3078,1173L3080,1177L3076,1178ZM3033,1158L3038,1159L3039,1167L3037,1169L3032,1167ZM2695,1098L2699,1099L2698,1105L2694,1103ZM2553,1092L2556,1091L2557,1095L2554,1096ZM2962,775L2966,774L2967,777L2963,778ZM2640,743L2643,742L2644,745L2641,746ZM3174,588L3180,587L3181,591L3179,593L3175,593ZM3109,584L3114,583L3115,587L3112,588L3109,586ZM3066,576L3071,575L3072,576L3071,580L3068,581ZM3071,569L3077,568L3078,571L3072,572ZM2913,534L2918,533L2919,536L2914,537ZM3165,533L3168,532L3169,535L3166,536ZM3092,530L3096,529L3097,533L3093,534ZM2780,494L2783,493L2784,496L2781,497ZM2758,490L2760,488L2772,487L2775,489L2773,495L2759,494ZM3173,230L3176,231L3177,235L3176,239L3172,239L3170,237L3171,232ZM3085,191L3087,187L3090,188L3088,192ZM2806,79L2809,79L2815,82L2815,79L2822,74L2824,71L2836,70L2847,75L2850,71L2851,64L2858,58L2868,57L2874,61L2879,60L2886,62L2888,58L2896,57L2899,60L2904,61L2905,56L2907,54L2912,55L2932,54L2937,56L2940,53L2946,52L2948,50L2952,50L2955,45L2962,42L2962,35L2953,36L2947,32L2947,29L2952,26L2952,14L2953,13L2961,12L2969,14L2969,12L2966,12L2963,9L2967,0L2837,0L2837,2L2830,7L2827,7L2822,11L2817,12L2815,14L2817,24L2822,24L2826,20L2832,20L2835,23L2835,27L2844,25L2848,30L2853,33L2857,33L2862,28L2867,26L2870,26L2871,30L2865,35L2862,41L2859,42L2838,41L2834,49L2829,49L2828,57L2818,66L2815,72L2811,76L2806,77ZM2697,17L2700,17L2702,20L2704,20L2705,24L2712,23L2713,26L2710,27L2710,29L2721,29L2724,27L2732,26L2744,18L2747,18L2752,13L2758,11L2758,8L2761,6L2773,5L2776,3L2786,4L2785,0L2708,0L2707,3L2702,2L2697,3L2697,6L2706,7L2706,9L2700,12L2697,15ZM11,0L11,6L15,11L15,16L18,16L19,13L23,14L22,23L17,24L17,29L20,30L20,27L24,26L25,29L28,31L25,42L33,50L40,53L44,53L51,58L51,62L48,65L44,65L42,61L35,62L27,56L26,53L21,52L19,54L12,56L14,63L21,68L21,71L24,74L24,78L28,78L36,83L39,88L41,88L48,97L51,97L53,99L53,103L56,103L62,109L64,109L65,112L74,119L78,118L85,119L86,120L85,127L111,139L120,140L124,138L122,131L122,127L124,123L116,122L114,114L112,114L105,109L95,106L93,101L88,97L88,94L82,87L83,78L86,78L87,80L92,79L93,84L98,88L98,94L101,94L102,91L105,91L106,94L111,98L112,101L117,102L119,104L123,104L124,106L128,106L130,116L128,121L131,122L132,116L135,115L140,125L145,128L146,134L144,136L141,136L141,143L145,144L145,146L143,147L143,152L146,153L147,151L151,152L151,154L148,155L146,170L142,169L143,159L142,157L139,156L137,151L122,150L121,145L119,145L118,149L110,149L104,145L95,142L95,153L101,161L103,167L103,174L106,178L107,185L110,185L112,187L112,190L109,192L109,195L112,196L113,203L109,205L109,210L119,211L118,215L112,215L111,223L112,240L111,241L111,253L109,258L107,294L99,319L99,323L101,325L101,338L104,346L106,347L106,353L109,358L109,370L107,383L102,392L103,399L109,404L115,413L116,418L115,428L117,431L117,438L131,452L135,459L135,464L137,464L139,467L144,468L144,462L145,461L149,462L148,472L152,474L153,478L146,479L147,488L153,494L157,494L161,498L161,503L158,506L159,513L165,519L172,530L182,539L182,543L187,546L188,562L191,564L201,564L204,566L213,566L221,574L225,576L235,576L238,580L237,596L241,598L242,605L249,605L252,602L256,602L258,606L258,610L263,610L267,614L266,617L258,616L258,618L267,619L272,626L273,630L279,637L279,639L277,640L277,644L282,647L286,654L286,659L292,664L292,672L293,674L297,676L298,686L300,688L300,691L311,699L317,701L325,710L325,712L327,712L331,718L337,723L337,734L334,737L335,740L333,745L320,744L320,746L327,752L327,756L330,758L334,758L338,762L342,763L345,767L354,767L368,779L374,781L377,784L382,794L382,807L379,817L385,819L387,821L387,824L391,824L394,828L407,836L415,845L420,847L425,853L428,864L432,864L440,857L440,852L434,847L431,839L429,839L423,833L421,833L420,836L415,835L413,833L410,825L413,813L407,812L404,801L402,801L400,797L398,796L400,791L397,789L394,776L392,775L388,768L385,768L382,765L380,757L376,756L374,750L368,747L364,742L362,727L356,724L354,717L346,713L344,704L330,693L327,687L323,685L321,681L320,662L316,657L317,643L319,640L322,640L323,638L326,638L333,644L342,642L347,646L349,650L355,651L360,655L359,666L365,675L367,680L367,686L375,697L375,701L379,703L378,706L373,708L373,716L376,716L377,712L382,712L385,715L385,718L397,728L401,736L403,736L407,740L413,740L417,743L416,749L419,755L425,759L429,759L435,770L443,771L447,777L447,782L443,788L443,792L445,795L447,795L451,800L457,800L461,804L470,809L473,812L473,816L476,817L476,823L480,827L494,836L501,843L510,856L524,870L529,881L529,888L533,896L539,900L538,911L534,915L534,918L537,919L537,924L529,927L529,930L531,931L531,935L535,941L541,947L541,950L549,956L553,956L554,958L559,959L568,964L579,977L604,985L611,984L615,986L621,994L624,994L625,996L629,997L634,1002L655,1009L657,1012L660,1012L664,1015L683,1018L689,1024L698,1026L707,1032L720,1033L729,1038L740,1039L744,1038L745,1036L756,1033L763,1028L766,1028L771,1022L774,1022L775,1025L780,1027L790,1027L791,1029L795,1030L803,1037L802,1043L800,1045L796,1044L796,1039L791,1038L794,1045L808,1052L822,1053L826,1056L826,1062L830,1062L833,1064L833,1067L831,1069L826,1069L826,1075L828,1077L851,1078L859,1083L865,1080L870,1080L879,1084L878,1090L880,1090L880,1087L884,1085L890,1090L902,1091L914,1097L929,1098L931,1102L934,1102L945,1109L945,1120L948,1120L948,1117L952,1116L959,1123L959,1126L976,1141L978,1141L978,1138L976,1136L975,1125L978,1122L980,1122L981,1125L985,1125L988,1128L990,1128L995,1133L995,1135L999,1137L1003,1143L1003,1148L1001,1150L996,1150L992,1147L980,1145L983,1155L983,1159L979,1165L980,1170L983,1174L996,1179L998,1178L998,1175L994,1174L993,1170L995,1168L998,1168L1000,1172L1003,1172L1006,1175L1007,1182L1015,1184L1027,1191L1030,1197L1028,1205L1031,1208L1033,1208L1033,1203L1034,1202L1038,1203L1041,1206L1043,1213L1049,1210L1059,1213L1068,1210L1071,1207L1072,1197L1069,1196L1068,1198L1062,1199L1058,1195L1057,1187L1054,1185L1054,1183L1049,1183L1030,1161L1030,1158L1028,1156L1028,1150L1031,1149L1031,1147L1029,1147L1028,1149L1024,1149L1022,1146L1022,1140L1026,1136L1027,1110L1031,1106L1031,1100L1029,1098L1030,1086L1037,1072L1035,1064L1036,1056L1034,1052L1031,1050L1027,1051L1023,1050L1019,1047L1019,1044L1014,1039L1006,1038L1001,1035L994,1035L986,1037L980,1034L977,1034L967,1039L964,1038L948,1039L933,1036L925,1040L924,1039L925,1033L923,1033L922,1038L917,1037L916,1039L911,1038L910,1035L907,1034L907,1032L919,1022L919,1019L923,1010L923,1008L921,1007L921,1002L925,981L928,980L928,975L933,974L934,968L938,959L938,955L936,954L937,950L936,943L940,942L940,932L944,927L944,925L953,916L956,907L953,906L952,899L945,899L941,902L933,901L930,899L922,899L914,903L894,906L884,909L876,915L875,920L873,921L874,940L871,941L869,944L868,953L856,963L856,971L850,975L841,975L838,970L825,971L817,976L810,975L795,979L792,981L781,983L777,980L772,973L769,973L768,971L763,969L755,969L750,967L747,964L744,957L739,954L736,942L732,936L728,936L726,934L726,931L729,930L727,925L725,925L724,927L721,927L715,912L708,911L704,908L704,903L707,898L707,890L703,875L703,871L706,865L706,829L705,826L707,823L707,811L708,806L716,802L720,793L720,789L716,785L714,774L711,768L713,756L716,754L716,751L718,749L718,746L715,744L715,741L722,740L728,733L728,729L730,727L735,728L736,727L735,722L739,719L748,720L760,714L767,706L771,704L769,694L772,693L773,691L777,692L778,697L782,697L794,692L795,686L798,685L799,691L806,690L806,687L809,686L810,690L818,692L826,696L833,696L836,690L841,689L845,691L849,696L854,698L856,700L856,704L868,704L872,699L874,699L878,702L879,706L881,706L882,700L890,699L890,694L897,690L897,688L894,687L892,689L889,689L887,687L887,684L875,685L873,681L870,680L871,676L882,675L885,678L888,678L889,681L895,680L898,676L902,676L905,674L912,675L926,674L926,670L928,667L932,669L932,673L935,677L944,676L948,670L950,670L954,674L960,674L962,672L971,672L972,676L984,682L991,689L992,693L999,692L1011,686L1013,682L1021,682L1031,690L1035,698L1043,706L1046,706L1051,713L1051,728L1049,732L1048,741L1051,742L1052,739L1056,741L1056,744L1053,748L1053,753L1059,766L1065,767L1064,775L1070,779L1073,790L1076,790L1081,793L1086,802L1087,809L1096,809L1101,807L1103,805L1103,798L1107,792L1109,766L1103,753L1102,746L1095,732L1095,727L1097,723L1093,719L1084,700L1080,687L1077,672L1078,655L1081,652L1081,648L1084,643L1084,640L1090,633L1091,629L1096,624L1098,624L1102,618L1114,612L1121,604L1124,604L1128,600L1130,592L1138,583L1145,580L1156,580L1160,571L1167,564L1180,557L1190,557L1191,552L1187,550L1188,543L1183,540L1184,537L1198,539L1207,531L1207,525L1204,526L1200,524L1193,525L1191,523L1193,519L1204,516L1202,499L1201,497L1197,497L1194,495L1192,485L1194,483L1195,472L1198,468L1200,468L1203,471L1204,481L1206,481L1210,478L1211,468L1213,466L1217,466L1217,464L1223,458L1221,443L1218,441L1215,435L1213,425L1216,424L1222,429L1227,430L1228,433L1230,433L1231,430L1238,423L1243,415L1239,407L1239,404L1242,400L1248,396L1270,401L1277,400L1277,397L1274,394L1274,392L1264,393L1261,387L1264,385L1280,381L1280,379L1268,379L1255,381L1254,378L1262,372L1265,372L1272,368L1285,368L1289,366L1294,366L1295,368L1297,368L1298,366L1303,365L1306,362L1316,360L1321,355L1324,355L1325,359L1333,357L1333,355L1328,355L1326,353L1326,351L1323,348L1322,342L1319,339L1315,338L1315,334L1321,328L1319,323L1319,318L1321,313L1324,310L1325,305L1329,302L1329,300L1333,296L1333,293L1335,291L1344,290L1349,288L1352,284L1357,284L1359,282L1359,277L1363,272L1366,272L1369,275L1378,274L1379,269L1385,270L1388,266L1394,267L1395,264L1401,263L1405,259L1407,259L1408,263L1410,263L1410,261L1408,260L1408,256L1404,250L1405,247L1408,247L1410,250L1412,250L1415,248L1421,248L1427,244L1433,244L1438,242L1442,238L1457,231L1462,225L1465,226L1466,230L1464,233L1456,238L1456,240L1471,238L1484,240L1483,243L1476,245L1471,249L1468,249L1466,246L1455,249L1435,263L1428,270L1427,290L1429,292L1433,292L1437,299L1442,299L1447,293L1452,292L1456,288L1456,286L1468,275L1467,268L1469,266L1485,268L1485,265L1493,261L1502,260L1528,247L1534,246L1536,244L1541,244L1541,242L1535,242L1534,239L1538,233L1544,234L1544,230L1540,230L1539,227L1543,221L1547,220L1548,216L1553,214L1556,215L1556,217L1553,218L1554,224L1548,230L1548,232L1552,232L1559,229L1564,223L1568,221L1567,214L1562,213L1555,209L1555,203L1558,193L1555,190L1555,187L1553,187L1551,191L1547,194L1543,201L1542,206L1532,219L1533,230L1529,233L1524,232L1522,230L1522,227L1512,232L1507,232L1501,228L1493,229L1487,225L1480,225L1475,220L1476,215L1464,213L1458,203L1458,199L1454,195L1455,185L1450,186L1446,185L1446,182L1452,176L1454,172L1454,168L1456,166L1457,161L1449,160L1442,165L1437,165L1435,160L1432,157L1423,155L1421,152L1422,149L1428,148L1430,146L1441,150L1443,152L1446,152L1455,146L1460,140L1466,138L1469,135L1469,131L1467,128L1468,122L1463,117L1448,111L1435,111L1423,113L1412,117L1406,121L1399,123L1379,133L1372,139L1363,144L1352,155L1348,163L1340,171L1339,175L1335,178L1328,188L1319,190L1318,187L1324,178L1325,174L1331,170L1333,166L1338,162L1342,155L1343,149L1352,141L1354,135L1358,132L1359,127L1367,122L1371,116L1375,116L1379,114L1379,111L1381,109L1398,106L1401,101L1402,91L1406,88L1407,84L1415,78L1417,78L1418,75L1427,76L1430,73L1437,74L1442,72L1449,73L1467,72L1468,73L1482,73L1488,75L1494,75L1495,73L1506,73L1524,75L1526,78L1545,75L1565,75L1569,72L1569,70L1572,67L1579,64L1584,56L1587,56L1589,54L1589,49L1592,46L1600,42L1606,37L1611,36L1614,33L1624,30L1629,30L1631,32L1634,32L1642,24L1657,14L1663,7L1662,0L1145,0L1145,8L1140,13L1137,14L1137,18L1135,19L1135,22L1139,25L1140,29L1139,33L1136,34L1131,29L1128,28L1128,25L1125,25L1123,30L1119,34L1119,40L1116,43L1113,43L1112,41L1100,36L1100,32L1098,29L1097,23L1095,21L1095,18L1091,17L1088,14L1088,11L1083,11L1078,7L1078,3L1076,2L1076,0L996,0L995,3L991,3L990,0L725,0L725,7L729,12L729,15L731,17L731,22L734,25L735,30L739,36L739,50L740,51L740,61L735,62L735,68L732,71L727,71L724,68L723,57L724,56L724,46L726,45L726,41L724,40L724,37L728,29L728,24L722,25L722,31L718,33L716,31L717,24L716,13L712,11L711,9L708,9L707,15L702,16L699,13L699,9L697,7L695,0L662,0L661,2L661,8L663,11L661,20L666,20L670,18L673,20L673,22L683,22L684,23L685,35L689,38L689,42L686,45L682,45L681,42L677,40L675,37L675,31L670,26L659,27L656,24L656,20L654,20L652,17L651,0ZM961,1118L963,1116L969,1115L972,1119L972,1122L968,1123L966,1121L962,1121ZM905,1041L907,1045L903,1048L900,1048L898,1044L900,1042ZM925,966L929,967L928,975L925,975L922,973ZM579,930L583,928L592,928L595,930L595,932L589,934L583,934L580,933ZM682,839L685,838L686,842L683,843ZM591,790L592,789L597,790L605,789L606,793L605,794L592,794ZM1092,758L1095,758L1098,762L1098,767L1095,771L1091,771L1087,766L1087,763ZM765,665L768,664L769,667L766,668ZM296,619L300,617L301,621L297,622ZM1108,596L1111,595L1112,598L1109,599ZM1104,592L1107,591L1108,594L1105,595ZM222,464L225,463L226,466L223,467ZM354,436L359,435L360,438L358,440L355,440ZM199,428L203,429L203,431L201,432L201,435L203,436L202,439L199,439L196,434ZM1194,426L1198,427L1199,434L1198,444L1200,445L1200,448L1198,449L1198,457L1196,460L1191,459L1189,448L1189,440L1191,436L1190,430ZM208,400L211,400L213,402L212,410L210,410L207,406ZM386,397L390,399L390,402L388,404L385,403ZM362,359L365,359L372,366L373,370L375,370L378,373L378,378L380,381L380,384L378,386L374,386L372,382L370,381L370,377L365,376L363,368L361,366ZM397,343L401,344L401,348L399,350L395,348L395,345ZM190,343L193,343L195,345L195,349L192,352L188,351L188,345ZM156,334L159,333L160,336L157,337ZM1048,325L1052,325L1053,330L1057,332L1057,336L1055,338L1047,338L1046,335L1044,334L1045,329ZM1135,319L1136,325L1122,337L1100,349L1097,349L1082,355L1073,363L1063,363L1057,366L1052,366L1049,364L1044,364L1042,361L1032,356L1032,351L1037,345L1041,344L1054,345L1057,341L1062,338L1067,337L1074,329L1081,325L1092,325L1096,327L1100,327L1106,321L1116,319L1131,319L1132,318ZM919,277L923,278L923,287L921,289L918,289L916,286L916,282ZM1447,277L1450,276L1451,279L1448,280ZM419,266L423,268L422,273L418,272ZM1115,308L1116,303L1125,295L1125,280L1122,274L1122,268L1125,265L1128,265L1131,269L1130,279L1147,280L1151,282L1163,283L1177,287L1182,279L1185,279L1186,277L1191,277L1193,280L1195,280L1200,285L1200,288L1198,289L1199,298L1182,308L1165,309L1157,305L1144,305L1128,311L1122,311ZM1262,254L1264,254L1266,257L1266,272L1264,274L1262,274L1260,271L1260,263L1262,262L1261,258ZM1270,216L1270,213L1274,210L1279,211L1279,213L1274,217ZM1097,225L1099,231L1111,247L1111,250L1115,254L1115,256L1117,257L1117,260L1112,261L1112,268L1110,270L1107,270L1097,266L1096,263L1091,263L1087,258L1087,256L1082,255L1083,268L1077,273L1073,282L1073,305L1071,308L1068,309L1060,316L1053,313L1051,293L1046,284L1043,284L1037,287L1029,297L1024,297L1021,295L1020,293L1021,286L1029,280L1029,277L1034,272L1035,259L1032,255L1033,246L1032,243L1022,238L1017,237L1014,233L1010,232L1009,230L1000,229L996,234L998,240L991,243L990,245L990,253L987,259L983,260L982,254L980,254L974,257L974,260L970,263L970,273L965,282L966,291L964,294L964,298L971,317L971,327L969,337L962,350L956,356L949,359L943,359L938,355L936,347L932,340L932,319L930,305L934,295L934,285L938,278L938,273L940,265L943,261L943,258L940,258L936,264L931,268L928,267L928,261L932,254L936,252L936,248L941,242L946,231L949,228L954,228L957,224L961,224L962,226L965,226L967,221L981,220L985,216L995,217L1000,221L1002,221L1005,218L1012,220L1022,220L1023,212L1025,210L1031,210L1041,213L1057,213L1066,216L1067,219L1074,217L1075,219L1092,221ZM1108,209L1120,207L1125,210L1125,213L1122,216L1119,216L1117,214L1109,213ZM797,208L799,207L804,208L805,215L803,217L800,217L797,215L796,213ZM1204,192L1208,191L1209,195L1205,196ZM782,178L787,179L787,184L785,186L783,186L780,183L780,180ZM1119,171L1122,170L1123,173L1120,174ZM785,170L790,169L791,173L789,175L786,175ZM1139,164L1142,163L1144,167L1140,168ZM601,155L605,156L604,162L600,161ZM506,154L511,153L512,157L507,158ZM678,151L681,150L682,153L679,154ZM333,150L337,152L337,163L334,164L331,159ZM781,147L781,150L776,152L775,158L764,158L763,157L763,153L766,150L768,150L771,146L779,145ZM283,144L286,145L285,150L282,149ZM812,129L816,128L817,131L813,132ZM1285,129L1287,127L1292,127L1296,129L1299,132L1299,137L1297,139L1290,139L1285,133ZM806,127L810,125L812,130L807,131ZM1107,122L1114,121L1115,128L1122,125L1124,127L1123,132L1114,133L1112,129L1107,127ZM835,193L850,181L867,164L883,158L889,154L895,154L895,150L898,148L900,143L900,138L909,133L914,134L916,125L918,123L922,124L923,130L925,130L926,127L923,126L924,119L930,119L935,121L936,123L940,123L941,125L946,126L949,125L965,126L970,134L974,148L980,154L983,155L1000,154L1001,158L999,163L999,168L1003,170L1007,175L1007,179L1004,187L1012,190L1012,192L1009,193L1010,199L1007,202L1005,202L1004,206L999,206L995,203L996,196L992,196L986,199L971,199L966,203L958,206L944,205L937,195L931,191L923,191L921,193L917,192L918,187L929,174L929,172L927,172L921,175L911,183L907,188L903,189L902,191L894,194L889,194L884,199L874,202L862,199L863,194L865,193L865,190L862,190L858,193L855,193L853,195L844,198L837,198L835,196ZM787,105L790,104L791,107L788,108ZM1190,99L1193,98L1194,101L1191,102ZM1328,94L1331,95L1331,99L1329,101L1326,100L1326,96ZM784,93L786,101L784,103L777,103L777,106L781,109L786,109L788,114L779,124L773,125L771,123L764,124L762,122L762,113L773,109L773,107L770,106L770,103L766,102L765,98L770,97L772,101L776,101L778,95L780,93ZM1181,89L1185,88L1187,93L1183,95L1181,93ZM1242,86L1245,87L1244,92L1239,91L1239,89ZM516,78L522,77L524,79L524,83L519,84L516,81ZM1354,76L1357,75L1361,77L1362,81L1358,82L1354,78ZM913,73L916,73L921,76L925,76L926,82L929,84L927,102L925,104L912,105L910,102L907,101L907,96L905,94L905,91L907,87L907,82ZM1105,68L1108,69L1108,72L1106,74L1103,73ZM816,65L821,66L822,70L829,70L830,73L825,76L822,76L819,73L818,69L815,68ZM1318,57L1321,56L1322,58L1324,58L1325,62L1324,63L1319,62ZM1178,49L1180,49L1183,53L1181,57L1178,57L1176,55L1176,51ZM682,48L684,48L687,51L692,52L702,65L703,73L699,77L690,78L687,75L688,68L681,53ZM868,43L872,42L873,45L869,46ZM804,39L811,38L812,43L811,44L805,43ZM1272,36L1273,39L1266,44L1256,56L1256,58L1251,63L1251,66L1247,67L1246,63L1251,47L1266,35ZM657,31L659,31L666,39L666,43L664,45L661,45L658,42L658,39L656,36ZM1377,25L1379,28L1380,39L1377,42L1375,42L1373,45L1371,45L1370,41L1374,40L1375,34L1374,26ZM1358,26L1362,25L1363,28L1359,30ZM689,21L693,22L693,27L691,29L687,27ZM1335,18L1339,19L1339,24L1337,26L1333,24L1333,20ZM555,13L558,13L560,15L560,19L558,21L554,21L552,19ZM561,13L564,12L566,16L562,17ZM665,5L668,6L667,11L664,10ZM1199,11L1199,7L1202,4L1205,4L1207,6L1210,5L1213,6L1213,9L1209,12L1202,13Z","mx":"M267,619L272,626L273,630L277,634L277,636L279,637L279,639L277,640L277,644L282,647L286,654L286,659L292,664L292,672L293,674L295,674L297,676L298,686L300,688L300,691L307,695L311,699L317,701L325,710L325,712L327,712L330,715L331,718L337,723L337,734L334,737L335,740L334,744L333,745L330,744L320,744L320,746L327,752L327,756L330,758L334,758L338,762L342,763L345,767L354,767L368,779L374,781L377,784L382,794L382,807L379,814L379,817L385,819L387,821L387,824L391,824L394,828L407,836L415,845L420,847L425,853L428,864L432,864L440,857L440,852L434,847L434,845L431,841L431,839L429,839L425,834L421,833L421,835L418,836L413,833L410,825L413,814L407,812L406,806L404,804L404,801L402,801L400,799L400,797L398,796L398,794L400,793L397,789L396,781L394,780L394,776L392,775L390,770L388,768L385,768L382,765L382,762L380,760L380,757L377,757L376,756L374,750L368,747L364,742L362,727L360,727L356,724L356,721L354,717L352,717L350,714L347,714L346,713L346,709L344,707L344,704L334,695L330,693L328,691L327,687L325,687L321,681L320,662L316,657L316,648L317,647L317,643L319,640L323,638L326,638L333,644L342,642L347,646L347,648L349,650L355,651L360,655L359,658L359,666L365,675L365,677L367,680L367,686L375,697L375,701L379,703L379,705L377,706L379,709L379,712L382,712L383,714L385,715L385,718L386,718L392,725L397,728L397,730L399,731L399,733L401,734L401,736L403,736L404,738L406,739L413,740L417,743L416,746L417,752L421,757L425,759L429,759L431,761L433,768L435,770L443,771L445,773L447,777L447,782L443,788L443,792L445,795L447,795L451,800L457,800L461,804L470,809L473,812L473,816L476,817L476,823L480,827L483,827L490,834L494,836L495,838L501,843L502,846L507,851L510,856L519,866L524,870L529,881L529,888L533,896L539,900L538,903L538,911L537,913L534,915L534,918L537,919L537,924L536,925L532,925L529,927L529,930L531,931L531,935L539,946L541,947L541,950L549,956L553,956L554,958L559,959L568,964L573,970L575,971L577,974L577,976L584,978L586,980L590,980L593,982L600,983L604,985L611,984L615,986L621,994L624,994L625,996L629,997L634,1002L655,1009L657,1012L660,1012L664,1015L669,1015L678,1018L683,1018L685,1019L689,1024L698,1026L707,1032L720,1033L729,1038L732,1038L733,1039L744,1038L745,1036L756,1033L763,1028L766,1028L771,1022L774,1022L775,1025L777,1025L780,1027L790,1027L791,1029L795,1030L803,1037L802,1043L800,1045L797,1045L796,1044L796,1039L791,1038L791,1040L794,1045L796,1045L797,1047L801,1048L803,1050L805,1050L808,1052L822,1053L826,1056L826,1062L832,1063L832,1052L834,1046L834,1041L835,1040L835,1037L839,1033L844,1033L846,1031L873,1031L873,1026L872,1023L869,1021L868,1016L862,1013L852,1004L853,1003L861,1003L861,990L862,989L903,989L903,986L904,985L911,985L913,984L913,982L917,976L920,973L922,973L922,971L925,966L928,966L929,967L929,974L926,975L933,974L934,968L938,959L937,956L938,955L936,954L936,951L937,950L936,943L937,942L940,942L940,932L944,927L944,925L947,923L953,916L956,909L956,907L953,906L952,900L949,900L946,902L945,901L938,902L937,901L933,901L930,899L922,899L916,901L914,903L909,903L906,905L894,906L890,908L884,909L879,912L876,915L876,918L873,923L873,930L874,931L873,937L874,940L871,941L869,944L868,953L862,959L856,963L856,971L850,975L841,975L838,970L830,970L829,971L825,971L820,975L817,976L810,975L809,976L805,976L802,978L795,979L792,981L788,981L781,983L777,980L772,973L769,973L768,971L763,969L755,969L750,967L747,964L747,962L744,959L744,957L739,954L739,951L736,942L732,936L728,936L726,934L726,931L729,930L729,928L727,927L727,925L725,925L724,927L721,927L719,924L719,920L715,912L708,911L704,908L704,903L707,898L707,890L706,889L704,876L703,875L703,871L706,865L706,829L705,826L707,823L707,811L708,810L708,806L716,802L719,796L720,791L717,791L716,793L714,793L713,791L710,789L699,789L694,785L691,785L689,783L686,783L685,781L682,781L677,778L673,767L672,767L669,763L669,757L667,755L667,749L664,747L660,747L659,746L659,741L656,736L652,733L649,729L649,727L647,725L647,723L641,713L641,709L632,700L629,699L626,696L625,693L616,693L609,691L603,691L600,693L596,693L595,696L593,697L593,701L591,703L591,706L589,707L584,713L581,713L578,711L577,709L575,709L571,706L567,705L565,703L563,703L560,699L558,699L557,697L553,694L551,691L551,689L549,687L549,679L547,678L545,674L545,671L538,665L536,665L528,656L520,649L518,649L514,645L513,642L509,639L471,639L470,640L470,649L468,651L456,651L455,652L454,651L404,651L402,649L399,649L391,645L388,645L380,641L377,641L375,639L366,637L364,635L361,635L342,627L333,625L331,623L322,621L319,619L319,615L318,614L299,615L292,617L277,617L276,618Z","es":"M2730,491L2733,491L2734,490L2741,490L2748,495L2749,500L2754,502L2764,509L2769,509L2774,506L2782,506L2788,508L2793,508L2796,510L2799,524L2810,524L2810,521L2811,520L2811,518L2809,517L2810,513L2816,508L2820,508L2827,506L2829,502L2837,501L2838,500L2849,500L2850,501L2866,500L2868,502L2870,502L2873,498L2880,498L2882,500L2884,500L2888,495L2889,487L2893,482L2896,482L2900,477L2909,478L2911,476L2914,476L2914,467L2916,466L2916,461L2918,460L2918,458L2920,457L2920,455L2924,450L2928,450L2931,446L2934,445L2934,442L2931,442L2925,434L2925,431L2924,430L2924,419L2926,418L2926,414L2928,411L2932,408L2932,404L2936,399L2940,396L2940,393L2942,392L2943,390L2945,390L2948,388L2949,386L2948,383L2949,378L2954,374L2960,374L2961,372L2964,372L2965,370L2975,370L2976,371L2976,375L2979,375L2980,374L2981,367L2983,365L2987,365L2987,362L2990,359L2992,359L2994,361L2994,364L2996,364L2998,362L2997,354L3004,348L3002,339L3005,338L3005,335L3002,333L2997,333L2995,335L2979,335L2978,336L2975,333L2967,333L2966,334L2964,332L2964,329L2962,325L2959,325L2957,323L2953,323L2952,322L2948,322L2946,327L2944,326L2939,326L2938,325L2932,326L2930,325L2929,323L2920,323L2918,321L2914,321L2913,319L2910,317L2908,317L2905,315L2900,315L2899,314L2899,309L2897,309L2895,307L2891,307L2890,308L2889,306L2887,306L2885,308L2875,307L2874,305L2872,305L2871,303L2859,305L2857,303L2853,303L2850,301L2843,301L2842,303L2837,303L2836,305L2827,305L2826,303L2820,303L2819,301L2813,302L2810,300L2804,300L2800,297L2797,297L2796,299L2788,299L2787,300L2784,299L2767,299L2764,295L2759,293L2751,293L2744,298L2744,301L2745,302L2744,305L2738,305L2736,307L2729,307L2727,309L2725,309L2723,312L2721,313L2721,318L2725,320L2725,323L2728,324L2728,327L2731,327L2732,328L2731,329L2731,335L2733,335L2735,337L2735,338L2731,341L2731,348L2729,349L2731,350L2729,351L2731,352L2731,356L2733,361L2733,367L2735,371L2735,383L2733,387L2733,392L2731,396L2730,406L2728,411L2730,424L2724,428L2718,430L2718,440L2717,441L2717,444L2722,445L2722,443L2725,440L2728,440L2729,441L2728,446L2726,448L2723,448L2723,452L2725,452L2731,449L2734,450L2733,461L2732,462L2732,483L2731,484Z","cal":{"ax":[2930.5255912612824,22.74451717202482],"ay":[1402.1583933667193,-1304.5021383681983]}};
+</script>
+<script>
+window.GEO2={"lake":[[19.66626,-101.55639],[19.66723,-101.55965],[19.66853,-101.56205],[19.6695,-101.56273],[19.66869,-101.56685],[19.66869,-101.57045],[19.66966,-101.57388],[19.67664,-101.58125],[19.6781,-101.58486],[19.67924,-101.58537],[19.67989,-101.5864],[19.68021,-101.58897],[19.68362,-101.596],[19.68524,-101.59617],[19.68524,-101.60166],[19.68378,-101.60166],[19.68183,-101.60509],[19.67843,-101.60509],[19.67826,-101.60595],[19.67404,-101.60612],[19.67421,-101.62276],[19.66334,-101.62241],[19.66236,-101.62036],[19.65685,-101.62036],[19.65668,-101.62361],[19.65782,-101.62464],[19.65782,-101.62567],[19.65214,-101.62859],[19.65198,-101.62996],[19.65019,-101.6315],[19.65036,-101.6363],[19.64857,-101.6363],[19.64776,-101.63716],[19.64776,-101.63991],[19.64646,-101.64042],[19.64646,-101.64659],[19.64533,-101.64677],[19.64516,-101.64557],[19.64192,-101.64574],[19.64159,-101.64831],[19.6364,-101.6514],[19.63445,-101.65483],[19.63153,-101.65757],[19.62991,-101.66031],[19.62683,-101.66271],[19.62293,-101.66477],[19.61514,-101.66512],[19.61206,-101.66752],[19.60362,-101.66717],[19.60313,-101.66889],[19.60118,-101.66923],[19.59842,-101.67198],[19.59745,-101.67489],[19.59745,-101.67729],[19.5968,-101.67849],[19.59648,-101.68106],[19.59566,-101.68278],[19.59437,-101.68364],[19.59404,-101.68501],[19.59144,-101.68878],[19.59128,-101.69101],[19.59047,-101.69135],[19.59031,-101.6929],[19.5869,-101.69307],[19.5869,-101.69221],[19.58609,-101.69153],[19.58511,-101.6893],[19.58511,-101.68724],[19.58576,-101.68638],[19.58576,-101.68261],[19.58381,-101.67952],[19.58381,-101.67849],[19.58252,-101.67592],[19.58024,-101.67352],[19.57846,-101.67026],[19.57602,-101.66786],[19.57537,-101.66632],[19.57505,-101.66306],[19.5731,-101.65997],[19.57164,-101.65997],[19.57099,-101.65911],[19.56774,-101.65877],[19.56758,-101.65791],[19.56385,-101.65757],[19.56368,-101.65534],[19.56076,-101.65534],[19.5606,-101.65928],[19.55735,-101.65928],[19.55719,-101.6598],[19.55345,-101.66049],[19.54599,-101.66049],[19.54517,-101.65877],[19.54452,-101.6586],[19.54404,-101.65568],[19.54079,-101.65551],[19.54079,-101.6526],[19.54176,-101.6526],[19.54193,-101.65414],[19.5455,-101.65397],[19.5455,-101.64728],[19.54696,-101.64299],[19.54696,-101.64111],[19.54777,-101.64042],[19.54875,-101.6375],[19.54875,-101.63356],[19.54729,-101.63339],[19.54729,-101.63219],[19.54988,-101.63219],[19.55037,-101.63167],[19.55037,-101.62704],[19.54972,-101.62636],[19.54972,-101.6243],[19.54907,-101.62276],[19.5468,-101.62258],[19.5468,-101.62036],[19.54436,-101.61795],[19.54436,-101.61693],[19.54534,-101.61675],[19.54777,-101.61418],[19.54777,-101.60955],[19.54988,-101.60938],[19.55021,-101.61452],[19.55086,-101.61641],[19.55394,-101.61641],[19.55784,-101.61538],[19.55946,-101.61452],[19.55946,-101.61332],[19.56238,-101.61332],[19.56238,-101.61693],[19.56417,-101.62156],[19.56417,-101.62499],[19.56514,-101.62567],[19.56514,-101.62807],[19.56677,-101.62893],[19.56758,-101.63099],[19.56677,-101.63356],[19.56677,-101.6375],[19.56888,-101.63888],[19.57164,-101.63905],[19.57359,-101.64093],[19.58414,-101.64162],[19.58544,-101.64042],[19.5895,-101.63219],[19.59128,-101.63082],[19.59729,-101.6327],[19.6054,-101.63322],[19.60621,-101.63236],[19.608,-101.63202],[19.61384,-101.63236],[19.61871,-101.62979],[19.6252,-101.62944],[19.62585,-101.62859],[19.62618,-101.62258],[19.62715,-101.62036],[19.62796,-101.61984],[19.63072,-101.61967],[19.63088,-101.6147],[19.63494,-101.60972],[19.63786,-101.60458],[19.64078,-101.60423],[19.64078,-101.60166],[19.64176,-101.60046],[19.64127,-101.59395],[19.64078,-101.5936],[19.64078,-101.5924],[19.63948,-101.59103],[19.639,-101.5876],[19.63673,-101.58348],[19.63786,-101.57251],[19.63737,-101.57217],[19.63737,-101.57062],[19.63608,-101.57045],[19.63591,-101.56565],[19.63737,-101.55862],[19.63851,-101.55776],[19.63916,-101.5557],[19.64111,-101.55484],[19.64176,-101.55382],[19.64305,-101.55347],[19.645,-101.55141],[19.65068,-101.55107],[19.65198,-101.54987],[19.65295,-101.54987],[19.65425,-101.54833],[19.65944,-101.54936],[19.66058,-101.55021],[19.66236,-101.55364],[19.66431,-101.5545],[19.66496,-101.5557]],"mich":[[20.1736,-100.20110321044922],[20.1775,-100.23970031738281],[20.187,-100.26609802246094],[20.2022,-100.27619934082031],[20.2022,-100.29039764404297],[20.1546,-100.28230285644531],[20.1222,-100.29859924316406],[20.1203,-100.33110046386719],[20.1336,-100.34120178222656],[20.1279,-100.3573989868164],[20.1031,-100.35540008544922],[20.0707,-100.3290023803711],[20.0325,-100.3290023803711],[19.9925,-100.34320068359375],[19.9925,-100.37370300292969],[19.9829,-100.38179779052734],[19.9887,-100.44270324707031],[19.9715,-100.47930145263672],[19.9696,-100.52189636230469],[19.9772,-100.53820037841797],[19.9887,-100.54219818115234],[19.9944,-100.5625],[19.9868,-100.58280181884766],[19.9639,-100.6010971069336],[19.962,-100.64779663085938],[19.9257,-100.6498031616211],[19.9219,-100.69650268554688],[19.9371,-100.77780151367188],[19.9639,-100.77980041503906],[19.981,-100.79199981689453],[19.981,-100.8021011352539],[19.96,-100.82440185546875],[19.9677,-100.91179656982422],[19.9562,-100.93209838867188],[19.9562,-100.97470092773438],[19.9944,-100.97879791259766],[20.0116,-100.9645004272461],[20.0345,-100.97059631347656],[20.0421,-100.98889923095703],[20.0879,-100.99089813232422],[20.0974,-101.01730346679688],[20.0917,-101.12899780273438],[20.1012,-101.14119720458984],[20.0936,-101.15540313720703],[20.0631,-101.15950012207031],[20.0287,-101.18990325927734],[20.0287,-101.22039794921875],[20.044,-101.23870086669922],[20.0478,-101.279296875],[20.0421,-101.3604965209961],[20.0573,-101.38480377197266],[20.0554,-101.4011001586914],[20.0459,-101.40519714355469],[20.0459,-101.4375991821289],[20.084,-101.44170379638672],[20.0955,-101.39089965820312],[20.1508,-101.3949966430664],[20.147,-101.41120147705078],[20.1336,-101.42140197753906],[20.1298,-101.49649810791016],[20.1736,-101.50869750976562],[20.1851,-101.53309631347656],[20.2327,-101.53510284423828],[20.2365,-101.5250015258789],[20.2575,-101.5250015258789],[20.2689,-101.51679992675781],[20.2899,-101.4437026977539],[20.3184,-101.44979858398438],[20.3184,-101.46199798583984],[20.3051,-101.47010040283203],[20.3051,-101.50460052490234],[20.3317,-101.50869750976562],[20.3375,-101.52899932861328],[20.3222,-101.6041030883789],[20.3146,-101.61430358886719],[20.2518,-101.6427001953125],[20.2156,-101.6854019165039],[20.2118,-101.7645034790039],[20.2232,-101.78079986572266],[20.2308,-101.82949829101562],[20.2156,-101.85790252685547],[20.2156,-101.88639831542969],[20.2308,-101.92500305175781],[20.3451,-101.94120025634766],[20.3622,-101.95339965820312],[20.3698,-101.96759796142578],[20.3717,-102.01219940185547],[20.3869,-102.02239990234375],[20.3946,-102.07109832763672],[20.3946,-102.14019775390625],[20.3736,-102.17669677734375],[20.3565,-102.23970031738281],[20.3565,-102.26809692382812],[20.3717,-102.30670166015625],[20.3489,-102.3594970703125],[20.3432,-102.46710205078125],[20.3279,-102.50360107421875],[20.2994,-102.53410339355469],[20.2822,-102.56659698486328],[20.2727,-102.6051025390625],[20.2441,-102.61730194091797],[20.2403,-102.66400146484375],[20.2289,-102.67420196533203],[20.1832,-102.67220306396484],[20.1736,-102.69650268554688],[20.1717,-102.73919677734375],[20.1508,-102.78790283203125],[20.1336,-102.80619812011719],[20.1336,-102.83660125732422],[20.1698,-102.86710357666016],[20.1813,-102.93609619140625],[20.1717,-102.94629669189453],[20.1508,-102.95030212402344],[20.1355,-102.97669982910156],[20.1355,-103.0072021484375],[20.147,-103.02539825439453],[20.1355,-103.03359985351562],[20.084,-103.02539825439453],[20.084,-102.97470092773438],[20.0745,-102.97270202636719],[20.0802,-102.92389678955078],[20.0707,-102.91780090332031],[20.065,-102.89140319824219],[20.0345,-102.89140319824219],[20.0135,-102.89959716796875],[20.0135,-102.93000030517578],[20.0287,-102.94830322265625],[20.0135,-103.03359985351562],[19.9906,-103.03359985351562],[20.0078,-102.99700164794922],[20.0135,-102.89959716796875],[20.0001,-102.89140319824219],[19.9887,-102.83260345458984],[19.9734,-102.81829833984375],[19.9562,-102.76959991455078],[19.941,-102.75540161132812],[19.941,-102.74320220947266],[19.9906,-102.73509979248047],[19.9906,-102.70259857177734],[19.981,-102.69239807128906],[19.9352,-102.70059967041016],[19.9257,-102.71279907226562],[19.9257,-102.73709869384766],[19.8665,-102.73509979248047],[19.8264,-102.75540161132812],[19.8169,-102.7979965209961],[19.8035,-102.80819702148438],[19.7767,-102.8102035522461],[19.7462,-102.8041000366211],[19.729,-102.79190063476562],[19.6697,-102.78990173339844],[19.6009,-102.71479797363281],[19.5358,-102.71070098876953],[19.5186,-102.72090148925781],[19.5205,-102.6781997680664],[19.5033,-102.65390014648438],[19.5243,-102.60919952392578],[19.5167,-102.54419708251953],[19.4727,-102.54419708251953],[19.4401,-102.5625],[19.4095,-102.5625],[19.3693,-102.58889770507812],[19.3444,-102.58889770507812],[19.3329,-102.6010971069336],[19.3156,-102.6010971069336],[19.2984,-102.62339782714844],[19.2735,-102.63359832763672],[19.2658,-102.63150024414062],[19.2543,-102.6051025390625],[19.2255,-102.6072006225586],[19.2025,-102.59500122070312],[19.1757,-102.59500122070312],[19.1373,-102.63760375976562],[19.097,-102.63970184326172],[19.1009,-102.70459747314453],[19.1162,-102.70670318603516],[19.1258,-102.73509979248047],[19.1431,-102.74320220947266],[19.1143,-102.74120330810547],[19.1066,-102.72699737548828],[19.0951,-102.72699737548828],[19.0894,-102.69650268554688],[19.0433,-102.69650268554688],[19.0164,-102.70670318603516],[18.9934,-102.72899627685547],[18.9934,-102.7594985961914],[19.0222,-102.76959991455078],[19.0107,-102.80010223388672],[18.9934,-102.81220245361328],[18.9934,-102.8406982421875],[19.0107,-102.8468017578125],[19.0203,-102.92389678955078],[19.0472,-102.92389678955078],[19.0606,-102.89140319824219],[19.0855,-102.87920379638672],[19.0894,-102.85690307617188],[19.1469,-102.85690307617188],[19.2025,-102.83049774169922],[19.2006,-102.7959976196289],[19.1757,-102.78990173339844],[19.168,-102.7614974975586],[19.2275,-102.75740051269531],[19.2275,-102.72899627685547],[19.216,-102.70870208740234],[19.2179,-102.6781997680664],[19.2275,-102.67009735107422],[19.2428,-102.70670318603516],[19.239,-102.75340270996094],[19.2447,-102.77570343017578],[19.2294,-102.8041000366211],[19.2064,-102.8102035522461],[19.2006,-102.88939666748047],[19.1661,-102.94629669189453],[19.145,-102.95030212402344],[19.145,-102.9625015258789],[19.1277,-102.97669982910156],[19.1277,-102.9990005493164],[19.0759,-103.00920104980469],[19.0529,-103.02140045166016],[19.0376,-103.05180358886719],[18.9934,-103.07820129394531],[18.9358,-103.13710021972656],[18.9358,-103.16549682617188],[18.9493,-103.19190216064453],[19.0069,-103.22239685058594],[19.0145,-103.2345962524414],[19.0011,-103.27519989013672],[18.9723,-103.29750061035156],[18.9742,-103.34619903564453],[18.9608,-103.36250305175781],[18.9608,-103.39700317382812],[18.9761,-103.41940307617188],[18.98,-103.44979858398438],[18.9704,-103.45999908447266],[18.9646,-103.50669860839844],[18.9531,-103.51480102539062],[18.9012,-103.51480102539062],[18.8936,-103.54730224609375],[18.8839,-103.54730224609375],[18.8763,-103.5634994506836],[18.8763,-103.59190368652344],[18.8859,-103.61830139160156],[18.882,-103.6365966796875],[18.7917,-103.62850189208984],[18.7802,-103.67109680175781],[18.7667,-103.69139862060547],[18.7167,-103.7300033569336],[18.686,-103.73809814453125],[18.6475,-103.70559692382812],[18.6013,-103.70770263671875],[18.534,-103.62239837646484],[18.4954,-103.58580017089844],[18.3394,-103.51069641113281],[18.324,-103.49240112304688],[18.27,-103.38079833984375],[18.2642,-103.33609771728516],[18.2372,-103.2791976928711],[18.2257,-103.21219635009766],[18.189,-103.10669708251953],[18.1871,-103.05390167236328],[18.1755,-103.00920104980469],[18.1292,-102.90360260009766],[18.1196,-102.86100006103516],[18.0829,-102.7979965209961],[18.0694,-102.73919677734375],[18.0559,-102.71279907226562],[18.0404,-102.59700012207031],[18.0134,-102.47720336914062],[17.9902,-102.41629791259766],[17.9748,-102.31680297851562],[17.9593,-102.2802963256836],[17.942,-102.26399993896484],[17.9149,-102.19499969482422],[17.9207,-102.15440368652344],[17.9477,-102.12999725341797],[17.9651,-102.13610076904297],[18.0018,-102.17669677734375],[18.0887,-102.17880249023438],[18.1639,-102.15440368652344],[18.1794,-102.14420318603516],[18.189,-102.1177978515625],[18.2045,-101.98989868164062],[18.2276,-101.94319915771484],[18.2295,-101.92289733886719],[18.2739,-101.86399841308594],[18.351,-101.85590362548828],[18.3876,-101.87220001220703],[18.455,-101.86199951171875],[18.4858,-101.8781967163086],[18.5205,-101.8781967163086],[18.5878,-101.82340240478516],[18.5994,-101.77059936523438],[18.6167,-101.74019622802734],[18.6167,-101.70970153808594],[18.6013,-101.69139862060547],[18.6013,-101.67520141601562],[18.6109,-101.66510009765625],[18.609,-101.62239837646484],[18.5763,-101.59600067138672],[18.5724,-101.5696029663086],[18.5243,-101.56559753417969],[18.4897,-101.49649810791016],[18.4916,-101.439697265625],[18.5128,-101.39910125732422],[18.5128,-101.35240173339844],[18.5397,-101.2833023071289],[18.5378,-101.197998046875],[18.5128,-101.10870361328125],[18.5128,-101.06610107421875],[18.5263,-101.03359985351562],[18.5263,-101.00309753417969],[18.5147,-100.97669982910156],[18.4935,-100.96050262451172],[18.5282,-100.95850372314453],[18.5359,-100.94419860839844],[18.5744,-100.9198989868164],[18.5744,-100.86910247802734],[18.5551,-100.85079956054688],[18.5551,-100.82240295410156],[18.5821,-100.82039642333984],[18.5955,-100.85900115966797],[18.6148,-100.87120056152344],[18.6494,-100.86710357666016],[18.6513,-100.87930297851562],[18.6802,-100.877197265625],[18.6802,-100.84880065917969],[18.661,-100.8468017578125],[18.6629,-100.83660125732422],[18.7321,-100.83049774169922],[18.7917,-100.8406982421875],[18.8301,-100.83260345458984],[18.8398,-100.78179931640625],[18.8647,-100.75740051269531],[18.8647,-100.716796875],[18.8513,-100.70670318603516],[18.8436,-100.68440246582031],[18.8148,-100.67620086669922],[18.8129,-100.66609954833984],[18.8263,-100.66200256347656],[18.8532,-100.62339782714844],[18.9262,-100.556396484375],[18.9339,-100.53820037841797],[19.0126,-100.49150085449219],[19.0663,-100.4041976928711],[19.1719,-100.34529876708984],[19.2428,-100.34929656982422],[19.2485,-100.3228988647461],[19.2639,-100.31069946289062],[19.3022,-100.30670166015625],[19.3099,-100.29859924316406],[19.3616,-100.29859924316406],[19.3674,-100.28839874267578],[19.398,-100.2863998413086],[19.3903,-100.30670166015625],[19.3271,-100.30470275878906],[19.3233,-100.33920288085938],[19.352,-100.34929656982422],[19.4114,-100.34929656982422],[19.4325,-100.34120178222656],[19.4363,-100.29650115966797],[19.4554,-100.2782974243164],[19.4554,-100.247802734375],[19.4401,-100.21730041503906],[19.4286,-100.21330261230469],[19.4459,-100.18280029296875],[19.4746,-100.18689727783203],[19.4746,-100.23560333251953],[19.5014,-100.23560333251953],[19.5301,-100.19300079345703],[19.5511,-100.18890380859375],[19.5626,-100.20110321044922],[19.5664,-100.22550201416016],[19.5473,-100.24169921875],[19.5377,-100.2782974243164],[19.5377,-100.31279754638672],[19.555,-100.3290023803711],[19.5817,-100.3290023803711],[19.5932,-100.3208999633789],[19.6047,-100.27220153808594],[19.6353,-100.26809692382812],[19.641,-100.23970031738281],[19.6659,-100.23560333251953],[19.6774,-100.24579620361328],[19.7041,-100.24579620361328],[19.7156,-100.22139739990234],[19.729,-100.21330261230469],[19.7309,-100.18489837646484],[19.7328,-100.21530151367188],[19.7634,-100.21939849853516],[19.7653,-100.19300079345703],[19.7863,-100.15640258789062],[19.7863,-100.13410186767578],[19.813,-100.12190246582031],[19.8646,-100.1240005493164],[19.8722,-100.07319641113281],[19.8818,-100.06510162353516],[19.9238,-100.10769653320312],[19.9524,-100.10970306396484],[19.9829,-100.1240005493164],[19.9791,-100.1624984741211],[19.9887,-100.18080139160156],[20.0287,-100.18080139160156],[20.0306,-100.1686019897461],[20.0421,-100.1686019897461],[20.0459,-100.18689727783203],[20.0745,-100.18689727783203],[20.0783,-100.21530151367188],[20.0955,-100.23970031738281],[20.0974,-100.26609802246094],[20.1374,-100.26609802246094],[20.1717,-100.24169921875],[20.1698,-100.2031021118164],[20.1374,-100.20110321044922],[20.1241,-100.19100189208984],[20.1412,-100.18489837646484],[20.1489,-100.1990966796875]],"cuit":[[19.9581,-100.9645],[19.9639,-100.9889],[19.981,-100.9909],[19.9734,-100.993],[19.9715,-101.0194],[19.9887,-101.0194],[19.9887,-101.0295],[19.9963,-101.0397],[19.9906,-101.0458],[19.9887,-101.06],[19.981,-101.06],[19.9791,-101.0701],[19.9677,-101.0742],[19.9658,-101.1229],[19.9753,-101.1331],[19.9753,-101.1635],[19.9696,-101.2062],[19.9543,-101.2143],[19.9543,-101.2285],[19.9581,-101.2305],[19.9524,-101.2366],[19.9524,-101.2914],[19.9448,-101.2935],[19.941,-101.2732],[19.9333,-101.2691],[19.9371,-101.2671],[19.9391,-101.2488],[19.9371,-101.2184],[19.9142,-101.2021],[19.9066,-101.1757],[19.9181,-101.1453],[19.9448,-101.1392],[19.9448,-101.1209],[19.9371,-101.1189],[19.9181,-101.0925],[19.9181,-101.0579],[19.9142,-101.0498],[19.9181,-101.0417],[19.92,-101.0458],[19.9314,-101.0458],[19.9352,-101.0397],[19.9486,-101.0376],[19.9486,-101.0234],[19.9543,-101.0173],[19.96,-100.9828],[19.9543,-100.9767],[19.9371,-100.9788],[19.9371,-100.9727]],"pts":{"tzen":[19.5343,-101.64334],"janitzio":[19.57618,-101.65174],"lakeName":[19.60897,-101.65877],"patz":[19.51367,-101.60989],"tzin":[19.62894,-101.57714],"cuanajo":[19.48476,-101.50923],"quiroga":[19.66382,-101.52415]},"w1":[[19.52293,-101.3638],[19.50994,-101.42039],[19.49532,-101.4667],[19.48476,-101.50923]],"w2":[[19.48476,-101.50923],[19.49207,-101.53701],[19.50263,-101.57817],[19.51318,-101.60389],[19.52374,-101.62447],[19.5343,-101.64334]]};
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`scale(${s})`;stage.style.left=(innerWidth-1600*s)/2+'px';stage.style.top=(innerHeight-900*s)/2+'px'}
+addEventListener('resize',fit);fit();
+
+/* ---------- 투영: 멕시코 지역은 지도에 맞춘 밀러 투영(실제 위도·경도) ---------- */
+const R=Math.PI/180, mil=la=>1.25*Math.log(Math.tan(Math.PI/4+0.4*la*R));
+// 배경 지도: OpenStreetMap 캡처를 따라 그림 (웹 메르카토르, 도시 18곳으로 위치 맞춤)
+const merc=la=>Math.log(Math.tan(Math.PI/4+la*R/2)), CX=GEO.cal.ax, CY=GEO.cal.ay;
+const P=(la,lo)=>[CX[0]+CX[1]*lo, CY[0]+CY[1]*merc(la)];
+const PG=P;
+const pd=pts=>'M'+pts.map(p=>p[0].toFixed(3)+','+p[1].toFixed(3)).join('L')+'Z';
+const ll=(arr,f=P)=>arr.map(([a,b])=>f(a,b));
+const sd=pts=>{const n=pts.length;let d='M'+pts[0].map(v=>v.toFixed(3)).join(',');for(let i=0;i<n;i++){const p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];d+='C'+[c1,c2,p2].map(p=>p[0].toFixed(3)+','+p[1].toFixed(3)).join(' ')}return d+'Z'};
+
+/* 미초아칸 주 경계·호수: 지도(Paintmaps, OpenStreetMap)에서 따라 그린 실제 윤곽, 위도·경도 */
+const MICH=GEO2.mich;
+const PATZ=GEO2.lake;
+const CUITZEO=GEO2.cuit;
+
+$('pLand').setAttribute('d',GEO.land);$('pEs').setAttribute('d',GEO.es);$('pMx').setAttribute('d',GEO.mx);$('mxClipPath').setAttribute('d',GEO.mx);
+const michD=pd(ll(MICH));
+$('pMichS').setAttribute('d',michD);$('pMichBig').setAttribute('d',michD);
+$('pMichShadow').setAttribute('d',pd(ll(MICH).map(([x,y])=>[x+0.7,y+0.9])));
+$('pPatz').setAttribute('d',pd(ll(PATZ)));$('pCuitzeo').setAttribute('d',pd(ll(CUITZEO)));
+
+/* 숲과 언덕 (꾸밈) */
+{const T=[[19.425,-101.47],[19.435,-101.50],[19.445,-101.53],[19.505,-101.45],[19.53,-101.49],[19.455,-101.56],[19.46,-101.68],[19.475,-101.70],[19.52,-101.74],[19.555,-101.76],[19.66,-101.73],[19.69,-101.70],[19.70,-101.52],[19.685,-101.47],[19.60,-101.50],[19.585,-101.45],[19.445,-101.62]];
+ let h='';for(const [a,b] of T){const [x,y]=P(a,b),u=0.055;h+=`<path class="tree" d="M${x},${y-u*2.2}L${x+u},${y}L${x-u},${y}Z"/><path class="tree" d="M${x},${y-u*1.5}L${x+u*1.2},${y+u*.9}L${x-u*1.2},${y+u*.9}Z"/>`}
+ const HL=[[19.47,-101.40],[19.43,-101.58],[19.70,-101.60],[19.62,-101.76]];
+ for(const [a,b] of HL){const [x,y]=P(a,b),u=0.12;h+=`<path class="hill" d="M${x-u*1.6},${y}Q${x-u*.8},${y-u*1.1} ${x},${y}Q${x+u*.8},${y-u*.8} ${x+u*1.6},${y}"/>`}
+ $('trees').innerHTML=h;}
+/* ---------- 장소 ---------- */
+const PL={
+  mexico:{p:P(24.2,-103.2),cls:'big',t:'멕시코'},
+  mich:{p:P(19.0,-101.25),cls:'big',t:'미초아칸'},
+  pacific:{p:P(18.25,-104.35),cls:'sea',t:'태평양'},
+  lakeName:{p:P(19.612,-101.655),cls:'sea',t:'파츠쿠아로 호수'},
+  patzcuaro:{p:P(19.5137,-101.6099),cls:'r',dot:'grey',t:'<span style="font-size:24px;color:#8a6f55">파츠쿠아로</span>'},
+  tzinLake:{p:P(19.628,-101.577),cls:'r',dot:'grey',t:'<span style="font-size:24px;color:#8a6f55">트신춘찬</span>'},
+  cuanajo:{p:P(19.4848,-101.5092),cls:'rr',dot:1,t:'쿠아나호<small>Cuanajo · 목공 마을</small>'},
+  tzen:{p:P(19.5343,-101.6433),cls:'l',dot:1,t:'첸첸과로<small>Tzentzénguaro</small>'},
+  es:{p:PG(40.6,-3.0),cls:'u',t:'에스파냐',f:PG},
+  esQ:{p:PG(40.0,-3.7),cls:'big',t:'?'},
+  atl:{p:PG(31,-42),cls:'sea',t:'대서양'},
+  mxW:{p:PG(25.5,-104),cls:'u',t:'멕시코'},
+  c16:{p:PG(37.5,-45),cls:'year',t:'16세기<small style="text-align:center;font-size:24px">약 500년 전</small>'},
+  sev:{p:PG(37.39,-5.98),cls:'l',dot:'grey',t:'<span style="font-size:24px;color:#8a6f55">세비야</span>'},
+  can:{p:PG(28.1,-16.3),cls:'l',dot:'grey',t:'<span style="font-size:24px;color:#8a6f55">카나리아 제도</span>'},
+  naC:{p:PG(45,-96),cls:'cont',t:'북아메리카',f:PG},
+  euC:{p:PG(48.5,-0.5),cls:'cont',t:'유럽',f:PG},
+  afC:{p:PG(19,-8),cls:'cont',t:'아프리카',f:PG},
+  mxNow:{p:PG(25.5,-104),cls:'u',t:'지금의 멕시코',f:PG},
+  arrW:{p:[0,0],cls:'arr',t:'<svg width="46" height="40" viewBox="0 0 46 40"><path d="M4 4 L42 20 L4 36 L14 20 Z" fill="#c4651a"/></svg>'},
+  veraW:{p:P(19.19,-96.14),cls:'r',dot:'grey',t:'<span style="font-size:24px;color:#8a6f55">베라크루스</span>'},
+  vera:{p:P(19.19,-96.14),cls:'r card',dot:'grey',t:'<span style="font-size:24px;color:#8a6f55">베라크루스</span>'},
+  tenoch:{p:P(19.43,-99.13),cls:'u card',dot:'grey',t:'<span style="color:#6b5434">아스테카</span><small>테노치티틀란 (지금의 멕시코시티)</small>'},
+  tzin:{p:P(19.628,-101.577),cls:'u card',dot:1,t:'<span style="color:#8c3a0c">푸레페차</span><small>트신춘찬 · 미초아칸</small>'},
+  stCuanajo:{p:P(19.4848,-101.5092),stamp:'도착!',off:[0,-135]},
+  stTzen:{p:P(19.5343,-101.6433),stamp:'도착!',off:[0,-135]},
+};
+const lbl=$('lbl');
+for(const [k,v] of Object.entries(PL)){
+  const e=document.createElement('div');
+  if(v.stamp){e.className='stamp';e.textContent=v.stamp}
+  else{e.className='pl '+(v.cls||'');e.innerHTML=(v.dot?`<span class="dot ${v.dot==='grey'?'grey':''}"></span>`:'')+`<span class="t">${v.t}</span>`}
+  lbl.insertBefore(e,$('ship'));v.el=e;
+}
+
+/* ---------- 경로 ---------- */
+function smooth(pts,n=14){const o=[];for(let i=0;i<pts.length-1;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];for(let j=0;j<n;j++){const t=j/n,t2=t*t,t3=t2*t;o.push([0,1].map(k=>0.5*((2*p1[k])+(-p0[k]+p2[k])*t+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*t2+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*t3)))}}o.push(pts[pts.length-1]);return o}
+const ROUTE={
+  // 16세기 누에바에스파냐 선단 항로: 세비야 → (과달키비르강) 산루카르 → 카나리아 제도 → 무역풍 타고 대서양 → 소앤틸리스 제도 → 푸에르토리코 → 산토도밍고 → 쿠바 → 베라크루스
+  rWorld:smooth([PG(37.39,-5.98),PG(36.78,-6.35),PG(33.6,-10.8),PG(28.1,-16.3),PG(22.5,-33),PG(17.4,-50),PG(15.7,-61.0),PG(17.6,-65.8),PG(18.2,-69.9),PG(18.4,-74.2),PG(19.7,-76.6),PG(20.9,-80.8),PG(21.7,-84.7),PG(22.5,-87.0),PG(22.7,-89.8),P(22.0,-93.3),P(19.19,-96.14)],10),
+  rCentral:smooth([P(19.19,-96.14),P(19.35,-97.6),P(19.43,-99.13),P(19.62,-100.4),P(19.628,-101.577)],16),
+  tr1:smooth(GEO2.w1.map(([a,b])=>P(a,b)),16),
+  tr2:smooth(GEO2.w2.map(([a,b])=>P(a,b)),16),
+};
+const routeD=(k,t)=>{const a=ROUTE[k];if(t<=0)return '';const n=Math.max(2,Math.round(a.length*t));return 'M'+a.slice(0,n).map(p=>p[0].toFixed(3)+','+p[1].toFixed(3)).join('L')};
+const routeAt=(k,t)=>{const a=ROUTE[k];const f=Math.min(a.length-1,t*(a.length-1));const i=Math.floor(f),u=f-i,b=a[Math.min(a.length-1,i+1)];return [a[i][0]+(b[0]-a[i][0])*u,a[i][1]+(b[1]-a[i][1])*u]};
+
+/* ---------- 카메라 (세계 좌표: 중심 x,y와 폭 w) ---------- */
+const view=(la,lo,wdeg,f=P)=>{const [x,y]=f(la,lo);return {x,y,w:CX[1]*wdeg}};
+const CAM={
+  world:view(31,-56,128),
+  mexico:view(23.6,-102.2,36),
+  mich:view(19.2,-101.9,5.6),
+  lake:view(19.585,-101.595,0.46),
+  central:view(19.9,-99.0,11.2),
+  final:view(19.525,-101.595,0.66),
+};
+let cam={...CAM.world};
+const H=w=>w*900/1600;
+function toS(p){const h=H(cam.w);return [(p[0]-(cam.x-cam.w/2))/cam.w*1600,(p[1]-(cam.y-h/2))/h*900]}
+const lerp=(a,b,t)=>a+(b-a)*t, ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function camLerp(a,b,t){const w=Math.exp(lerp(Math.log(a.w),Math.log(b.w),t));return {x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t),w}}
+
+/* ---------- 화면 상태 ---------- */
+const st={labels:new Set(),route:{},trav:null,travOn:false,ship:null};
+function draw(){
+  const h=H(cam.w),vb=`${cam.x-cam.w/2} ${cam.y-h/2} ${cam.w} ${h}`;
+  $('map').setAttribute('viewBox',vb);$('ov').setAttribute('viewBox',vb);
+  const a=Math.min(1,Math.max(0,(cam.w-125)/84));           // 확대하면 세계 지도는 흐려지고
+  $('lyrWorld').setAttribute('opacity',a.toFixed(3));
+  $('trees').setAttribute('opacity',(1-Math.min(1,Math.max(0,(cam.w-17)/17))).toFixed(3));
+  $('lyrMich').setAttribute('opacity',(1-Math.min(1,Math.max(0,(cam.w-106)/61))).toFixed(3)); // 미초아칸 손그림이 나타남
+  {const a=ROUTE.rWorld;if(a&&a.length>2){PL.arrW.p=a[a.length-1];const [x1,y1]=toS(a[a.length-3]),[x2,y2]=toS(a[a.length-1]);PL.arrW.el.querySelector('.t').style.setProperty('--rot',(Math.atan2(y2-y1,x2-x1)*180/Math.PI).toFixed(1)+'deg')}}
+  for(const [k,v] of Object.entries(PL)){
+    const [x,y]=toS(v.p),o=v.off||[0,0];
+    v.el.style.left=(x+o[0])+'px';v.el.style.top=(y+o[1])+'px';
+    v.el.classList.toggle('on',st.labels.has(k));
+  }
+  for(const k in ROUTE){$(k).setAttribute('d',routeD(k,st.route[k]||0))}
+  const tv=$('trav');
+  if(st.trav){const [x,y]=toS(st.trav);tv.style.left=x+'px';tv.style.top=y+'px'}
+  tv.classList.toggle('on',st.travOn);
+  const sh=$('ship');
+  if(st.ship){const [x,y]=toS(st.ship);sh.style.left=x+'px';sh.style.top=y+'px';sh.style.opacity=1}else sh.style.opacity=0;
+}
+
+/* ---------- 애니메이션 (→를 누르면 바로 끝까지) ---------- */
+let anims=[];
+function tween(dur,fn,done){return new Promise(res=>{const a={t0:performance.now(),dur,fn,done,res,fin:false};anims.push(a)})}
+function tick(now){
+  if(anims.length){
+    for(const a of anims){const t=Math.min(1,(now-a.t0)/a.dur);a.fn(ease(t),t);if(t>=1){a.fin=true}}
+    const f=anims.filter(a=>a.fin);anims=anims.filter(a=>!a.fin);
+    for(const a of f){a.done&&a.done();a.res()}
+    draw();
+  }
+  requestAnimationFrame(tick)
+}
+requestAnimationFrame(tick);
+let skipping=false;
+function finishAll(){skipping=true;for(const a of anims){a.fn(1,1);a.done&&a.done();a.res()}anims=[];draw()}
+const wait=ms=>skipping?Promise.resolve():tween(ms,()=>{});
+function camTo(name,dur=1500){const a={...cam},b=CAM[name];if(skipping||dur===0){cam={...b};return Promise.resolve()}return tween(dur,t=>{cam=camLerp(a,b,t)})}
+function drawRoute(k,dur){if(skipping){st.route[k]=1;return Promise.resolve()}return tween(dur,(e,t)=>{st.route[k]=t;if(k[0]==='r')st.ship=routeAt(k,t)},()=>{st.route[k]=1;st.ship=null})}
+function walk(k,dur){
+  const tv=$('trav');
+  if(skipping){st.trav=routeAt(k,1);st.route[k]=1;tv.classList.remove('walk');return Promise.resolve()}
+  const a=ROUTE[k];tv.classList.toggle('flip',a[a.length-1][0]<a[0][0]);tv.classList.add('walk');
+  return tween(dur,(e,t)=>{st.trav=routeAt(k,t);st.route[k]=t},()=>{tv.classList.remove('walk')})
+}
+
+/* ---------- 지도 장면 (위치·연출은 고정, 메모·질문 글자는 편집 가능) ---------- */
+const LAKE=['lakeName','patzcuaro','tzinLake'];
+const TRAV_M=P(19.15,-102.05),TRAV_C=P(19.4848,-101.5092),TRAV_T=P(19.5343,-101.6433);
+const MAPS={
+ mexico:{name:'지도 · 멕시코',cam:'mexico',labels:['mexico']},
+ mexmich:{name:'지도 · 멕시코와 미초아칸',cam:'mexico',labels:['mexico','mich'],trav:P(20.4,-104.2),
+  go:async()=>{st.labels=new Set();await camTo('mexico',1500);st.labels=new Set(['mexico']);await wait(400);st.labels.add('mich');dropTrav(P(20.4,-104.2))}},
+ mich:{name:'지도 · 미초아칸',cam:'mich',labels:['mich','pacific'],trav:TRAV_M,
+  go:async()=>{await camTo('mich',1700);dropTrav(TRAV_M)}},
+ lake1:{name:'지도 · 쿠아나호',cam:'lake',labels:[...LAKE,'cuanajo','stCuanajo'],routes:['tr1'],trav:TRAV_C,
+  go:async()=>{st.travOn=false;st.labels=new Set(LAKE);await camTo('lake',1500);st.trav=routeAt('tr1',0);st.travOn=true;st.labels.add('cuanajo');await walk('tr1',1800);st.labels.add('stCuanajo')}},
+ world:{name:'지도 · 대서양 항로',cam:'world',labels:['es','atl','mxW','c16','sev','can','veraW'],routes:['rWorld'],banner:1,
+  frags:[
+   {labels:['esQ','atl','mxW'],routes:[],banner:0,go:async()=>{st.labels=new Set();await camTo('world',1700);st.labels=new Set(['mxW','atl','esQ'])}},
+   {labels:['es','atl','mxW'],routes:[],banner:0},
+   {labels:['es','atl','mxW','c16','sev','can','veraW'],routes:['rWorld'],banner:1,go:async()=>{st.labels=new Set(['es','atl','mxW','sev']);await drawRoute('rWorld',2600);st.labels.add('can');st.labels.add('veraW');st.labels.add('c16')}}]},
+ worldA:{name:'지도 · 대륙(이름 없음)',cam:'world',labels:['naC','euC','afC','atl'],
+  go:async()=>{st.labels=new Set();await camTo('world',1700);st.labels=new Set(['naC','euC','afC','atl'])}},
+ worldB:{name:'지도 · 멕시코와 에스파냐',cam:'world',labels:['naC','euC','afC','atl','mxNow','es'],banner:1},
+ worldC:{name:'지도 · 활동지 작성',cam:'world',labels:['naC','euC','afC','atl','mxNow','es'],banner:1},
+ worldD:{name:'지도 · 이동 경로 확인',cam:'world',labels:['naC','euC','afC','atl','mxNow','es','c16','arrW'],routes:['rWorld'],banner:1,
+  go:async()=>{st.labels=new Set(['naC','euC','afC','atl','mxNow','es']);await drawRoute('rWorld',2600);st.labels.add('arrW');st.labels.add('c16')}},
+ worldF:{name:'지도 · 여행을 마치며',cam:'world',labels:['naC','euC','afC','atl','mxNow','es','arrW'],routes:['rWorld'],fin:1},
+ central:{name:'지도 · 아스테카/푸레페차',cam:'central',labels:['vera','tenoch','tzin'],routes:['rWorld'],banner:1,
+  go:async()=>{st.labels=new Set();await camTo('central',1500);st.labels=new Set(['vera']);await wait(350);st.labels.add('tenoch');await wait(450);st.labels.add('tzin')}},
+ lake2:{name:'지도 · 첸첸과로',cam:'lake',labels:[...LAKE,'cuanajo','tzen','stTzen'],routes:['tr1','tr2'],trav:TRAV_T,
+  go:async()=>{st.travOn=false;st.labels=new Set([...LAKE,'cuanajo']);await camTo('lake',1600);st.trav=routeAt('tr2',0);st.travOn=true;st.labels.add('tzen');await walk('tr2',1800);st.labels.add('stTzen')}},
+ final:{name:'지도 · 마무리',cam:'final',labels:[...LAKE,'cuanajo','tzen'],routes:['tr1','tr2'],trav:TRAV_T,fin:1},
+};
+
+/* ---------- 기본 내용 (편집하면 이 내용 위에 저장돼요) ---------- */
+const DEFAULT={"v":10,"scenes":[{"type":"photo","photos":[{"src":"assets/marigold1.jpg"},{"src":"assets/marigold2.jpg"}],"q":"미초아칸 마을의 10월 말 풍경","memo":"","big":true,"ch":"여행 이야기로 시작하기"},{"type":"photo","ch":"여행 이야기로 시작하기","header":"미초아칸에서 만난 한 가족","pin":true,"photos":[{"src":"assets/family.jpg"}],"q":"이 가족은 누구를 기다리고 있을까요?","memo":"가족 · 제단 준비\nQ 누구를 기다리고 있을까?\n→ 답은 잠시 뒤에, 먼저 길부터","big":true,"qReveal":true},{"type":"cover","title":"죽은 자의 날\n(Día de Muertos)","accent":"미초아칸","sub":"멕시코 미초아칸의 마을을 따라서","date1":"11월","date2":"1·2일","date3":"Día de Muertos","memo":"11월 1·2일 · 멕시코 · 축제\nQ 떠오르는 것?\n→ 선생님이 다녀온 곳은…"},{"type":"map","key":"mexmich","memo":"멕시코\n→ 서쪽 미초아칸주로 가 볼게요"},{"type":"photo","ch":"① 미초아칸 여행 이야기","photos":[{"src":"assets/path2.jpg","s":0.764}],"q":"왜 꽃잎을 바닥에 길처럼 뿌렸을까요?","memo":"마리골드 · 솔잎 · 영혼의 길\nQ 왜 꽃잎을 길처럼?\n→ 영화에서도 본 적 있죠?","big":true,"qReveal":true},{"type":"photo","ch":"① 미초아칸 여행 이야기","photos":[{"src":"assets/coco.jpg","video":"assets/coco.mp4","s":0.72}],"q":"왜 마리골드로 다리를 만들었을까요?","memo":"〈코코〉 · 꽃잎 다리\nQ 왜 꽃잎 다리?\n→ 이 꽃 위에 앉은 나비","big":true,"qReveal":true},{"type":"photo","ch":"① 미초아칸 여행 이야기","photos":[{"src":"assets/bfly2.jpg","s":0.6407280000000001,"dx":4,"dy":-14}],"q":"","memo":"왕나비 · 돌아오는 영혼 · 겨울 숲\nQ 왜 특별할까?\n→ 이 가족이 기다린 사람은… 케니아","big":true},{"type":"photo","ch":"① 미초아칸 여행 이야기","photos":[{"src":"assets/kenia1.jpg"},{"src":"assets/kenia2.jpg"}],"q":"이 가족은 케니아를 어떻게 기다릴까요?","chip":"Angelito 앙헬리토 = 작은 천사","memo":"케니아 · 음식 · 물 · 장난감\nQ 무엇을 준비했을까?\n→ 마을 사람들은 이날을 어떻게 생각할까","side1":"Ofrenda","side2":"오프렌다","sideChip":"= 영혼을 맞이하는 제단","big":true,"qReveal":true},{"type":"photo","ch":"① 미초아칸 여행 이야기","header":"쿠아나호 마을의 목마","pin":true,"photos":[{"src":"assets/horse1.jpg"},{"src":"assets/horse2.jpg"}],"q":"이 마을에서는 왜 목마를 놓을까요?","memo":"목마 · 영혼의 여정 · 꽃길과 같은 역할\nQ 왜 목마를 놓을까?\n→ \"여행 사진을 다시 보다가…\"","big":true,"qReveal":true},{"type":"photo","big":true,"ch":"② 제단 사진 관찰 및 탐구","header":"또 다른 집의 제단","photos":[{"src":"assets/ofrenda_getty.jpg"}],"credit":"사진: Getty Images","memo":"","q":"사진에서 무엇이 보이나요?","qReveal":true},{"type":"map","key":"worldA","ch":"③ 문화의 기원과 이동 탐구","memo":""},{"type":"timeline","ch":"③ 문화의 기원과 이동 탐구","header":"약 500년 전, 무슨 일이 있었을까?","reveal":true,"items":[{"n":"","t":"원주민의 풍습","d":"죽은 사람을\n기리는 축제","s":"아스테카, 푸레페차 등"},{"n":"","t":"16세기 에스파냐","d":"정복과\n식민 지배","s":""},{"n":"","t":"선교사","d":"에스파냐를 통해\n가톨릭 전파","s":"개종 강요"},{"n":"","t":"11월 1일 · 2일","d":"모든 성인의 날\n위령의 날","s":""}],"q":"","memo":"원주민 풍습 · 죽은 사람 기리기\n→ \"그런데 16세기에…\"","memo2":"에스파냐 · 정복 · 식민 지배\n→ 함께 온 사람들, 선교사","memo3":"선교사 = 자기 종교를 전하는 사람\n원래 신앙·풍습은 억압, 개종 강요\n→ 가톨릭과 함께 들어온 날","memo4":"11월 1일 모든 성인의 날\n11월 2일 위령의 날","memo5":"Q 원래의 풍습은 사라졌을까?\n(답은 학생에게)\n→ 제단에서만 그럴까? 호숫가 마을로"},{"type":"map","key":"worldC","ch":"③ 문화의 기원과 이동 탐구","banner":"활동지 3번: 문화를 지도에 적고, 경로를 화살표로 그려 봅시다","memo":""},{"type":"map","key":"worldD","ch":"③ 문화의 기원과 이동 탐구","banner":"멕시코로 전해진 가톨릭 문화는 오늘날 어떤 모습으로 나타나고 있을까요?","memo":""},{"type":"photo","ch":"④ 전해진 문화의 지역적 변화 탐구","header":"파츠쿠아로 호숫가 마을","pin":true,"photos":[{"src":"assets/tower.jpg"}],"q":"죽은 자의 날에는 이 종을 왜 울릴까요?","memo":"캄파니네로 = 종지기 · 성당 종 · 영혼 부르기\nQ 왜 종을 울릴까?\n→ 직접 들어 볼게요","qReveal":true,"big":true},{"type":"video","ch":"④ 전해진 문화의 지역적 변화 탐구","q":"영상 속 종소리에 귀 기울여 보세요","video":"assets/campanero.mp4","poster":"assets/campanero_poster.jpg","memo":"→ 누르면 영상 재생\nQ 꽃길과 종소리, 무엇이 닮았을까?","memo2":"영상 재생 중 (P = 멈춤)\n꽃길도 종소리도 영혼을 안내\n→ 누르면 마무리 질문"},{"type":"photo","big":true,"together":true,"ch":"④ 전해진 문화의 지역적 변화 탐구","header":"두 그림 속 성모","photos":[{"src":"assets/murillo.jpg","label":"유럽의 성모 그림\n(무리요, 〈원죄 없는 잉태〉)\n이미지 넣기","cap":"〈원죄 없는 잉태(로스 베네라블레스)〉\n바르톨로메 에스테반 무리요(에스파냐), 1678년경"},{"src":"assets/guadalupe.jpg","label":"과달루페의 성모\n이미지 넣기","cap":"〈과달루페의 성모〉\n작자 미상, 16세기"}],"memo":"","q":"두 그림은 어떤 점이 같고 다를까요?","qReveal":true,"credit":"그림: Wikimedia Commons (퍼블릭 도메인)"},{"type":"photo","big":true,"together":true,"part2":1,"ch":"① 문화 혼종성 이해","photos":[{"src":"","label":"사진 넣기\n이태원 거리","cap":"여러 문화가 함께 있다"},{"src":"","label":"사진 넣기\n김치 퀘사디아","cap":"섞여서 새로운 문화가 생겼다"}],"q":"두 사진은 무엇이 다를까요?","qReveal":true,"capLate":true,"memo":""},{"type":"photo","big":true,"part2":1,"ch":"② 페루의 로모 살타도","photos":[{"src":"assets/lomo.jpg","label":"사진 넣기\n로모 살타도"}],"q":"어떤 재료가 보이나요?","qReveal":true,"tags":[{"who":"원래 이 땅에서","what":"감자 · 고추","pos":"left:70px;top:150px"},{"who":"중국 사람들이","what":"볶는 방법 · 간장","pos":"right:70px;top:150px"},{"who":"에스파냐 사람들이","what":"소고기","pos":"right:70px;top:420px"}],"capLate":true,"term":"로모 살타도 · 페루","memo":"","credit":"사진: HugoMon, Wikimedia Commons, CC BY 3.0"},{"type":"photo","big":true,"fill":true,"part2":1,"ch":"② 페루의 로모 살타도","photos":[{"src":"assets/wm/peru0.jpg"},{"src":"assets/wm/peru1.jpg"},{"src":"assets/wm/peru2.jpg"}],"q":"","memo":""},{"type":"photo","big":true,"part2":1,"ch":"③ 브라질의 카포에이라","photos":[{"src":"","label":"","link":"https://ich.unesco.org/en/RL/capoeira-circle-00892","linkText":"▶ 유네스코 「카포에이라 서클」 영상 보기"}],"q":"영상 속 사람들은 무엇을 하고 있나요?","capLate":true,"term":"카포에이라 · 브라질","memo":"","credit":"영상: UNESCO 무형유산 「Capoeira circle」"},{"type":"photo","big":true,"fill":true,"part2":1,"ch":"③ 브라질의 카포에이라","photos":[{"src":"assets/wm/bra0.jpg"},{"src":"assets/wm/bra1.jpg"},{"src":"assets/wm/bra2.jpg"}],"q":"","memo":""},{"type":"photo","big":true,"fill":true,"part2":1,"ch":"④ 세 사례 종합 비교","photos":[{"src":"assets/wm/syn1.jpg"},{"src":"assets/wm/syn2.jpg"},{"src":"assets/wm/syn3.jpg"},{"src":"assets/wm/syn4.jpg"}],"q":"사람들은 왜 이동했을까요?","memo":""},{"type":"photo","big":true,"fill":true,"part2":1,"ch":"학습 내용 정리","photos":[{"src":"assets/wm/syn4.jpg"}],"q":"아메리카에 다양한 문화가 만들어진 까닭은 무엇일까요?","memo":""}]};
+let C=JSON.parse(JSON.stringify(DEFAULT));
+
+/* ---------- 장면 → 단계 ---------- */
+let S=[];
+function buildSteps(){
+  S=[];let base={cam:'mexico',labels:[],routes:[],trav:null};
+  C.scenes.forEach((sc,j)=>{
+    if(sc.type==='map'){
+      const m=MAPS[sc.key];if(!m)return;
+      if(m.frags)m.frags.forEach((fr,f)=>S.push({sc:j,ch:sc.ch||'',cam:m.cam,labels:fr.labels,routes:fr.routes||[],trav:null,go:fr.go,banner:fr.banner?sc.banner:'',fin:'',memoF:f===0?'memo':'memo'+(f+1)}));
+      else S.push({sc:j,key:sc.key,ch:sc.ch||'',cam:m.cam,labels:m.labels,routes:m.routes||[],trav:m.trav||null,go:m.go,banner:m.banner?sc.banner:'',fin:m.fin?sc.final:'',memoF:'memo'});
+      base={cam:m.cam,labels:(m.labels||[]).filter(l=>!l.startsWith('st')),routes:m.routes||[],trav:m.trav||null};
+    }else{
+      const nP=(sc.type==='photo'&&sc.big&&!sc.together&&sc.photos&&sc.photos.length>1)?sc.photos.length:1;
+      const n=sc.type==='cross'?3:sc.type==='video'?2+((sc.after||[]).length):(sc.type==='timeline'&&sc.reveal)?(sc.items||[]).length+1:sc.type==='photo'?nP+((sc.qs&&sc.qs.length)?sc.qs.length:(sc.qReveal?1:0))+((sc.tags||[]).length)+(sc.capLate?1:0):1;
+      for(let f=0;f<n;f++)S.push({sc:j,ch:sc.ch||'',page:'pg'+j,frag:f,play:sc.type==='video'&&f===1,...base,memoF:f===0?'memo':'memo'+(f+1)});
+    }
+  });
+}
+
+/* ---------- 일지 장면 그리기 (글자는 모두 textContent로) ---------- */
+const PIN='<svg class="pin" viewBox="0 0 30 30"><path d="M15 28s9-9 9-15a9 9 0 0 0-18 0c0 6 9 15 9 15z" fill="#f29a2e" stroke="#b3561a" stroke-width="2"/><circle cx="15" cy="13" r="3.5" fill="#fff"/></svg>';
+function el(tag,cls,txt,f){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(f)e.dataset.f=f;return e}
+function header(sc,j){
+  if(!sc.header&&!editing)return null;
+  const h=el('div','hd');if(sc.pin)h.insertAdjacentHTML('beforeend',PIN);
+  const b=el('b','pre',sc.header||'',j+'.header');h.appendChild(b);
+  if(sc.headerSub!=null){h.appendChild(el('span','pre',sc.headerSub,j+'.headerSub'))}
+  return h;
+}
+function photoBox(p,j,k,big){
+  const fig=el('figure',big?'ph bg':'ph '+(k%2?'r2':'r1'));fig.style.margin='0';fig.dataset.photo=j+'.'+k;
+  const cap=()=>{if(big&&p&&p.cap!=null){fig.classList.add('cap');fig.appendChild(el('figcaption','',p.cap,j+'.photos.'+k+'.cap'))}};
+  if(!p||!p.src){fig.className='ph empty';fig.textContent=(p&&p.label)||'사진 넣기';fig.dataset.photo=j+'.'+k;if(p&&p.link){fig.textContent='';fig.classList.add('lnk');const a=el('a','vlink');a.href=p.link;a.target='_blank';a.rel='noopener';a.innerHTML=(p.linkText||'▶ 영상 보기')+'<small>새 창에서 열림</small>';['click','pointerdown','mousedown','touchstart'].forEach(ev=>a.addEventListener(ev,e=>e.stopPropagation()));fig.appendChild(a)}cap();return fig}
+  const img=el('img');img.src=p.src;img.alt='';img.draggable=false;fig.appendChild(img);posFig(fig,p);cap();
+  if(p.video){const v=el('video');v.preload='auto';v.playsInline=true;v.poster=p.src;v.style.display='none';
+    v.addEventListener('loadeddata',()=>{v.dataset.ok=1;v.style.display='block';img.style.display='none';if(!fig.nextVBar){fig.nextVBar=1;const b=vbar(v);b.style.marginTop='8px';fig.appendChild(b)}});v.src=p.video;fig.appendChild(v)}
+  return fig;
+}
+const BASE_ROT={r1:-1.6,r2:1.4};
+function posFig(fig,p){if(fig.classList.contains('bg')){fig.style.transform='';fig.style.zIndex='';return}const r=fig.classList.contains('r2')?1.4:fig.classList.contains('r1')?-1.6:0;const dx=(p&&p.dx)||0,dy=(p&&p.dy)||0,sc=(p&&p.s)||1;fig.style.transform=`translate(${dx}px,${dy}px) scale(${sc}) rotate(${r}deg)`;fig.style.zIndex=(dx||dy||sc!==1)?2:''}
+function fitPhotos(box,n){
+  [...box.children].forEach(f=>{if(f.classList.contains('empty'))return;
+    if(n===1){f.style.height='100%';f.querySelectorAll('img,video').forEach(m=>m.style.height='100%')}
+    else f.style.width=(n===2?'46%':'30%')});
+}
+
+function vbigToggle(on){on=on==null?!document.body.classList.contains('vbig'):on;document.body.classList.toggle('vbig',on);if(on&&!document.fullscreenElement){try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}}
+function vbar(v){
+  const bar=el('div','vbar');const btn=el('button','vb-play','▶');btn.type='button';const rg=el('input','vb-rg');rg.type='range';rg.min=0;rg.max=1000;rg.value=0;rg.step=1;const tm=el('span','vb-t','0:00');
+  const fmt=t=>{t=Math.max(0,t|0);return (t/60|0)+':'+String(t%60).padStart(2,'0')};
+  const sync=()=>{if(v.duration){if(!rg.matches(':active'))rg.value=Math.round(v.currentTime/v.duration*1000);tm.textContent=fmt(v.currentTime)+' / '+fmt(v.duration)}btn.textContent=v.paused?'▶':'❚❚'};
+  ['timeupdate','play','pause','loadedmetadata','seeked'].forEach(ev=>v.addEventListener(ev,sync));
+  const done=()=>setTimeout(()=>{btn.blur();rg.blur()},0);
+  btn.addEventListener('click',e=>{e.stopPropagation();v.paused?v.play().catch(()=>{}):v.pause();done()});
+  rg.addEventListener('input',()=>{if(v.duration)v.currentTime=rg.value/1000*v.duration});
+  rg.addEventListener('change',done);
+  bar.addEventListener('pointerup',e=>e.stopPropagation());bar.addEventListener('pointerdown',e=>e.stopPropagation());
+  const big=el('button','vb-big','⛶');big.type='button';big.title='영상 크게 보기 (V)';big.addEventListener('click',e=>{e.stopPropagation();vbigToggle();setTimeout(()=>big.blur(),0)});
+  bar.append(btn,rg,tm,big);return bar;
+}
+function renderPages(){
+  const host=$('pages');host.textContent='';
+  C.scenes.forEach((sc,j)=>{
+    if(sc.type==='map')return;
+    const pg=el('section','page');pg.id='pg'+j;
+    if(sc.type==='cover'){
+      pg.classList.add("coverPage");
+      pg.insertAdjacentHTML('beforeend','<svg class="flower" style="left:150px;bottom:90px" viewBox="0 0 100 100"><g fill="#f29a2e" stroke="#c4651a" stroke-width="2"><circle cx="50" cy="30" r="17"/><circle cx="70" cy="45" r="17"/><circle cx="63" cy="68" r="17"/><circle cx="37" cy="68" r="17"/><circle cx="30" cy="45" r="17"/></g><circle cx="50" cy="52" r="11" fill="#e0611a"/></svg><svg class="flower" style="right:170px;bottom:120px;width:110px" viewBox="0 0 100 100"><g fill="#f7c34a" stroke="#c98a1a" stroke-width="2"><circle cx="50" cy="30" r="17"/><circle cx="70" cy="45" r="17"/><circle cx="63" cy="68" r="17"/><circle cx="37" cy="68" r="17"/><circle cx="30" cy="45" r="17"/></g><circle cx="50" cy="52" r="11" fill="#e88a1f"/></svg>');
+      const d=el('div','date');d.append(el('span','',sc.date1,j+'.date1'),el('span','',sc.date2,j+'.date2'),el('b','',sc.date3,j+'.date3'));
+      d.children[0].style.fontSize='30px';d.children[1].style.fontSize='40px';d.children[1].style.lineHeight='1.05';
+      const h1=el('h1','pre',null,j+'.title');
+      const t=sc.title||'',a=sc.accent||'';
+      if(a&&t.includes(a)&&!editing){const i=t.indexOf(a);h1.append(t.slice(0,i));h1.appendChild(el('em','',a));h1.append(t.slice(i+a.length))}else h1.textContent=t;
+      pg.append(d,h1,el('div','sub',sc.sub,j+'.sub'));
+    }
+    else if(sc.type==='photo'&&sc.big){
+      pg.classList.add('big');if(sc.fill)pg.classList.add('fill');
+      const h=header(sc,j);if(h)pg.appendChild(h);
+      const row=el('div','bigRow');const box=el('div','pics');
+      (sc.photos&&sc.photos.length?sc.photos:[null]).forEach((p,k)=>box.appendChild(photoBox(p,j,k,true)));row.appendChild(box);
+      if(sc.side1!=null){const sd=el('div','bigSide');sd.append(el('div','s1',sc.side1,j+'.side1'),el('div','s2',sc.side2,j+'.side2'),el('span','chip',sc.sideChip,j+'.sideChip'));row.appendChild(sd)}
+      pg.appendChild(row);
+      if(sc.chip!=null){const c=el('div','bigChip');c.appendChild(el('span','chip',sc.chip,j+'.chip'));pg.appendChild(c)}
+      if(sc.qs&&sc.qs.length)sc.qs.forEach((t,k)=>pg.appendChild(el('div','q bq pre',t,j+'.qs.'+k)));
+      else if(sc.q||editing)pg.appendChild(el('div','q pre',sc.q,j+'.q'));
+      if(sc.term!=null){const t=el('div','term');t.appendChild(el('span','',sc.term,j+'.term'));pg.appendChild(t)}
+      if(sc.tags&&sc.tags.length){const tg=el('div','tags');sc.tags.forEach((x,k)=>{const d=el('div','tag');d.style.cssText=x.pos||'';d.append(el('b','',x.who,j+'.tags.'+k+'.who'),el('span','',x.what,j+'.tags.'+k+'.what'));tg.appendChild(d)});pg.appendChild(tg)}
+      if(sc.credit!=null)pg.appendChild(el('div','credit',sc.credit,j+'.credit'));
+    }
+    else if(sc.type==='photo'){
+      const h=header(sc,j);if(h)pg.appendChild(h);
+      if(sc.qTop)pg.appendChild(el('div','q top pre',sc.q,j+'.q'));
+      const box=el('div','pics');(sc.photos&&sc.photos.length?sc.photos:[null]).forEach((p,k)=>box.appendChild(photoBox(p,j,k)));
+      if(sc.side1!=null){box.style.gap='60px';const sd=el('div');sd.style.cssText='text-align:center;width:34%';
+        const a1=el('div','',sc.side1,j+'.side1');a1.style.cssText='font-size:44px;color:#8c3a0c';
+        const a2=el('div','',sc.side2,j+'.side2');a2.style.cssText='font-size:58px;margin:6px 0';
+        const a3=el('span','chip',sc.sideChip,j+'.sideChip');a3.style.margin='0';sd.append(a1,a2,a3);box.appendChild(sd);
+        const nph=box.children.length-1;box.style.gap=nph>1?'34px':'60px';sd.style.width=nph>1?'26%':'34%';
+        for(let k=0;k<nph;k++){const f=box.children[k];if(f.classList.contains('empty'))continue;f.style.height='';f.style.width=nph>1?'33%':'56%';f.querySelectorAll('img').forEach(m=>m.style.height='')}}
+      else fitPhotos(box,box.children.length);
+      pg.appendChild(box);
+      if(sc.chip!=null){const c=el('div');c.style.textAlign='center';c.appendChild(el('span','chip',sc.chip,j+'.chip'));pg.appendChild(c)}
+      if(!sc.qTop)pg.appendChild(el('div','q pre',sc.q,j+'.q'));
+    }
+    else if(sc.type==='quote'){
+      const h=header(sc,j);if(h)pg.appendChild(h);
+      const qd=el('div','quote');(sc.quotes||[]).forEach((t,k)=>qd.appendChild(el('p','pre',t,j+'.quotes.'+k)));pg.appendChild(qd);
+      pg.appendChild(el('div','src',sc.src,j+'.src'));
+    }
+    else if(sc.type==='timeline'){
+      const h=header(sc,j);if(h)pg.appendChild(h);
+      const tl=el('div','tl');(sc.items||[]).forEach((it,k)=>{const ev=el('div','ev');
+        ev.append(el('div','n',it.n,j+'.items.'+k+'.n'),el('h3','',it.t,j+'.items.'+k+'.t'),el('p','pre',it.d,j+'.items.'+k+'.d'));
+        if(it.s||editing)ev.appendChild(el('small','',it.s,j+'.items.'+k+'.s'));tl.appendChild(ev)});
+      pg.appendChild(tl);pg.appendChild(el('div','q pre',sc.q,j+'.q'));
+    }
+    else if(sc.type==='cross'){
+      const h=header(sc,j);if(h)pg.appendChild(h);
+      const q1=el('div','q top pre',sc.q1,j+'.q1');q1.style.fontSize='50px';pg.appendChild(q1);
+      const box=el('div','pics');const fig=el('figure','ph r2');fig.style.cssText='margin:0;height:100%';fig.dataset.photo=j+'.photo';
+      const w=el('div');w.style.cssText='position:relative;height:100%';const img=el('img');img.src=sc.photo;img.style.height='100%';
+      const ring=el('span','ring');const r=sc.ring||[50,25,14];ring.style.cssText=`left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;aspect-ratio:1`;
+      img.draggable=false;w.append(img,ring);fig.appendChild(w);posFig(fig,sc.photoPos);box.appendChild(fig);pg.appendChild(box);
+      pg.appendChild(el('div','q hide pre crossQ',sc.q2,j+'.q2'));
+    }
+    else if(sc.type==='video'){
+      pg.appendChild(el('div','q top pre',sc.q,j+'.q'));
+      const box=el('div','pics');const fig=el('figure','ph r2');fig.style.cssText='margin:0;height:100%';
+      const v=el('video','bellVid');v.src=sc.video;v.poster=sc.poster||'';v.preload='auto';v.playsInline=true;v.style.height='100%';
+      fig.appendChild(v);box.appendChild(fig);pg.appendChild(box);pg.appendChild(vbar(v));
+      (sc.after||[]).forEach((t,k)=>pg.appendChild(el('div','q aq pre',t,j+'.after.'+k)));
+    }
+    host.appendChild(pg);
+  });
+  // 표지 레이아웃 스타일
+  host.querySelectorAll('[data-cover]').forEach(p=>p.classList.add('coverPage'));
+  if(editing)setEditable(true);
+}
+
+function dropTrav(p){const tv=$('trav');st.trav=p;st.travOn=true;tv.classList.remove('flip');tv.classList.remove('drop');void tv.offsetWidth;tv.classList.add('drop')}
+function stopVideos(){document.querySelectorAll('#pages video').forEach(v=>{try{v.pause()}catch(e){}})}
+function curVideo(){const s=S[cur];if(!s||!s.page)return null;return $(s.page)?.querySelector('video')}
+
+/* ---------- 상태 적용 ---------- */
+let cur=-1;
+function apply(i,keep){
+  const s=S[i];
+  cam={...CAM[s.cam]};
+  st.labels=new Set(s.labels||[]);
+  st.route={};for(const r of (s.routes||[]))st.route[r]=1;
+  st.trav=s.trav||null;st.travOn=!!s.trav;st.ship=null;
+  if(!keep)$('trav').classList.remove('walk','drop');
+}
+function chrome(i){
+  const s=S[i],sc=C.scenes[s.sc],prevPage=S[cur]?.page;
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===s.page));
+  document.body.classList.toggle('noHL',s.key==='worldA');
+  const bn=$('banner');bn.textContent=s.banner||'';bn.classList.toggle('small',(s.banner||'').length>22);if(s.banner)bn.dataset.f=s.sc+'.banner';else{delete bn.dataset.f;bn.removeAttribute('contenteditable')}bn.classList.toggle('on',!!s.banner);
+  const fp=$('finalP');fp.textContent=s.fin||'';if(s.fin)fp.dataset.f=s.sc+'.final';else{delete fp.dataset.f;fp.removeAttribute('contenteditable')}fp.classList.add('pre');$('final').classList.toggle('on',!!s.fin);
+  if(sc.type==='photo'){const pg=$(s.page);const figs=[...pg.querySelectorAll('.pics>.ph')];const nP=(sc.big&&!sc.together&&figs.length>1)?figs.length:1;
+    if(nP>1)figs.forEach((f,k)=>f.classList.toggle('gone',!editing&&k!==Math.min(s.frag,nP-1)));
+    if(sc.qs&&sc.qs.length){pg.querySelectorAll('.bq').forEach((q,k)=>q.classList.toggle('gone',!editing&&k!==s.frag-nP))}
+    else if(sc.qReveal){const hid=s.frag<nP&&!editing;const q=pg.querySelector('.q');if(q)q.classList.toggle('hide',hid);pg.querySelectorAll('.bigSide,.bigChip').forEach(x=>x.classList.toggle('hide',hid))}
+    const qn=(sc.qs&&sc.qs.length)?sc.qs.length:(sc.qReveal?1:0),tb=nP+qn;
+    pg.querySelectorAll('.tag').forEach((t,k)=>t.classList.toggle('hide',!editing&&s.frag<tb+k));
+    if(sc.capLate){const late=!editing&&s.frag<tb+(sc.tags||[]).length;pg.querySelectorAll('figcaption,.term').forEach(x=>x.classList.toggle('hide',late))}}
+  if(sc.type==='timeline'&&sc.reveal){const pg=$(s.page);const evs=pg.querySelectorAll('.ev');evs.forEach((e,k)=>e.classList.toggle('hide',k>s.frag&&!editing));pg.querySelector('.q').classList.toggle('hide',s.frag<evs.length&&!editing)}
+  if(sc.type==='cross'&&s.frag===0&&prevPage!==s.page&&!editing){const fg=$(s.page).querySelector('.ph');fg.classList.remove('intro');void fg.offsetWidth;fg.classList.add('intro')}
+  const chp=$('chap');chp.textContent=s.ch||'';if(s.ch)chp.dataset.f=s.sc+'.ch';else{delete chp.dataset.f;chp.removeAttribute('contenteditable')}chp.classList.toggle('on',!!s.ch);
+  if(sc.type==='cross'){const pg=$(s.page);pg.querySelector('.ring').classList.toggle('on',s.frag>=1);pg.querySelector('.crossQ').classList.toggle('hide',s.frag<2&&!editing)}
+  const mm=$('memo');mm.textContent=sc[s.memoF]||'';mm.dataset.f=s.sc+'.'+s.memoF;mm.classList.toggle('off',!sc[s.memoF]&&!editing);
+  if(prevPage!==s.page)stopVideos();
+  const v=curVideo();
+  if(sc.type==='video'){$(s.page).querySelectorAll('.aq').forEach((q,k)=>q.classList.toggle('gone',!editing&&k!==s.frag-2));if(v&&prevPage!==s.page)v.currentTime=0;if(s.play&&!editing)v&&v.play().catch(()=>{});else v&&v.pause()}
+  else if(v&&v.dataset.ok&&prevPage!==s.page&&!editing){v.currentTime=0;v.play().catch(()=>{})}
+  $('prog').innerHTML=S.map((_,k)=>`<i class="${k<i?'done':k===i?'now':''}"></i>`).join('');
+  if(editing){setEditable(true);renderList()}
+}
+let busy=false;
+async function goto(i,animate){
+  if(!S.length)return;
+  document.body.classList.remove('vbig');
+  i=Math.max(0,Math.min(S.length-1,i));
+  if(anims.length)finishAll();
+  const s=S[i];
+  if(animate&&s.go&&!s.page){
+    chrome(i);cur=i;busy=true;skipping=false;
+    const prevRoutes=st.route;st.route={};for(const r of (s.routes||[]))st.route[r]=prevRoutes[r]&&S[i-1]&&(S[i-1].routes||[]).includes(r)?1:0;
+    await s.go();
+    busy=false;skipping=false;
+    apply(i,true);draw();return;
+  }
+  apply(i);cur=i;chrome(i);draw();
+}
+function next(){if(busy||anims.length){finishAll();return}if(cur<S.length-1)goto(cur+1,!editing)}
+function prev(){if(anims.length)finishAll();busy=false;if(cur>0)goto(cur-1,false)}
+const chapters=()=>S.map((s,k)=>k===0||(!s.page&&(k===0||S[k-1].sc!==s.sc))?k:-1).filter(k=>k>=0);
+
+function rebuild(keepScene){
+  const sc=keepScene!=null?keepScene:(S[cur]?S[cur].sc:0);
+  buildSteps();renderPages();
+  let k=S.findIndex(s=>s.sc===sc);if(k<0)k=Math.min(S.length-1,Math.max(0,cur));
+  cur=-1;goto(k,false);
+}
+
+/* ---------- 편집 ---------- */
+let editing=false,canEdit=false,dbDoc=null,assetsNS=null,saveTimer=null;
+const LS='michoacan-trip-content-v10';
+function getPath(path){const ks=path.split('.');let o=C.scenes;for(let i=0;i<ks.length-1;i++)o=o[ks[i]];return [o,ks[ks.length-1]]}
+function setEditable(on){
+  document.querySelectorAll('#pages .ph:not(.empty)').forEach(f=>{let h=f.querySelector(':scope>.rs');if(on&&!h){h=document.createElement('span');h.className='rs';h.title='크기 조절';f.appendChild(h)}if(!on&&h)h.remove()});
+  document.querySelectorAll('[data-f]').forEach(e=>{
+    if(on){if(e.getAttribute('contenteditable')!=='true'){try{e.contentEditable='plaintext-only'}catch(x){e.contentEditable='true'}if(e.contentEditable!=='plaintext-only')e.contentEditable='true'}}
+    else e.removeAttribute('contenteditable');
+  });
+}
+document.addEventListener('input',e=>{
+  const t=e.target.closest&&e.target.closest('[data-f]');if(!editing||!t)return;
+  const [o,k]=getPath(t.dataset.f);o[k]=t.innerText.replace(/\n$/,'');scheduleSave();
+});
+document.addEventListener('focusout',e=>{const t=e.target.closest&&e.target.closest('[data-f]');if(editing&&t&&t.closest('#pages')&&t.dataset.f.endsWith('.title')){const k=cur;renderPages();cur=-1;goto(k,false)}});
+function setStat(t){$('edStat').textContent=t}
+function scheduleSave(){setStat('저장 중…');clearTimeout(saveTimer);saveTimer=setTimeout(save,900)}
+async function save(){
+  const json=JSON.stringify(C);
+  if(dbDoc){try{await dbDoc.set({json,savedAt:Date.now()});setStat('저장됨 ✓ (어느 기기에서 열어도 보여요)');return}catch(e){setStat('저장 실패: 잠시 뒤 다시 고쳐 보세요')}}
+  try{localStorage.setItem(LS,json);if(!dbDoc)setStat('저장됨 ✓ (이 브라우저에만)')}catch(e){if(!dbDoc)setStat('저장할 수 없어요 (사진이 너무 커요)')}
+}
+function setEditing(on){
+  if(on&&!canEdit)return;
+  editing=on;document.body.classList.toggle('editing',on);
+  if(on){$('help').classList.remove('on');finishAll();}
+  const k=cur;renderPages();cur=-1;goto(k,false);
+  if(!on){setEditable(false);document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}
+  setStat(on?(dbDoc?'고친 내용은 자동으로 저장돼요':'고친 내용은 이 브라우저에 저장돼요'):'');
+}
+function sceneName(sc){
+  if(sc.type==='map')return MAPS[sc.key]?.name||'지도';
+  if(sc.type==='cover')return '표지';
+  const t=(sc.header||sc.q||sc.q1||'').replace(/\n/g,' ');return t.length>12?t.slice(0,12)+'…':(t||'새 장면');
+}
+function renderList(){
+  const L=$('edList');L.textContent='';const cs=S[cur]?.sc;
+  C.scenes.forEach((sc,j)=>{const b=el('button',(sc.type==='map'?'map ':'')+(j===cs?'now':''),(j+1)+'. '+sceneName(sc));
+    b.addEventListener('click',()=>{const k=S.findIndex(s=>s.sc===j);if(k>=0)goto(k,false)});L.appendChild(b);if(j===cs)setTimeout(()=>b.scrollIntoView({inline:'center',block:'nearest'}),0)});
+}
+function curScene(){return S[cur]?S[cur].sc:0}
+function moveScene(d){const j=curScene(),t=j+d;if(t<0||t>=C.scenes.length)return;const a=C.scenes;[a[j],a[t]]=[a[t],a[j]];scheduleSave();rebuild(t)}
+$('edUp').addEventListener('click',()=>moveScene(-1));
+$('edDown').addEventListener('click',()=>moveScene(1));
+$('edPrevS').addEventListener('click',()=>{const j=curScene();if(j>0){const k=S.findIndex(s=>s.sc===j-1);goto(k,false)}});
+$('edNextS').addEventListener('click',()=>{const j=curScene();const k=S.findIndex(s=>s.sc===j+1);if(k>=0)goto(k,false)});
+$('edAdd').addEventListener('click',()=>{const j=curScene();C.scenes.splice(j+1,0,{type:'photo',header:'새 장면',photos:[{src:''}],q:'여기에 질문을 쓰세요',memo:''});scheduleSave();rebuild(j+1)});
+$('edDup').addEventListener('click',()=>{const j=curScene();C.scenes.splice(j+1,0,JSON.parse(JSON.stringify(C.scenes[j])));scheduleSave();rebuild(j+1)});
+function twoStep(btn,label,fn){let armed=false,t=null;const orig=btn.textContent;btn.addEventListener('click',()=>{if(!armed){armed=true;btn.textContent=label;t=setTimeout(()=>{armed=false;btn.textContent=orig},3000);return}clearTimeout(t);armed=false;btn.textContent=orig;fn()})}
+twoStep($('edDel'),'한 번 더 누르면 삭제',()=>{if(C.scenes.length<=1)return;const j=curScene();C.scenes.splice(j,1);scheduleSave();rebuild(Math.min(j,C.scenes.length-1))});
+twoStep($('edReset'),'정말 처음 상태로?',()=>{C=JSON.parse(JSON.stringify(DEFAULT));scheduleSave();rebuild(0)});
+$('edDone').addEventListener('click',()=>setEditing(false));
+$('edPos').addEventListener('click',()=>{const sc=C.scenes[curScene()];(sc.photos||[]).forEach(p=>{if(p){delete p.dx;delete p.dy;delete p.s}});delete sc.photoPos;scheduleSave();const k=cur;renderPages();cur=-1;goto(k,false)});
+$('edExport').addEventListener('click',()=>{
+  const b=new Blob([JSON.stringify(C)],{type:'application/json'});const a=document.createElement('a');
+  const d=new Date(),pad=n=>String(n).padStart(2,'0');
+  a.href=URL.createObjectURL(b);a.download=`미초아칸여행기_내용_${d.getMonth()+1}월${d.getDate()}일_${pad(d.getHours())}${pad(d.getMinutes())}.json`;
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);setStat('파일로 저장했어요 (다운로드 폴더)');
+});
+$('edImport').addEventListener('click',()=>{$('edImpFile').value='';$('edImpFile').click()});
+$('edImpFile').addEventListener('change',()=>{const f=$('edImpFile').files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!valid(o))throw 0;C=migrate(o);save();rebuild(0);setStat('불러왔어요 ✓')}catch(e){setStat('이 파일은 불러올 수 없어요')}};r.readAsText(f)});
+$('editBtn').addEventListener('click',e=>{e.stopPropagation();setEditing(!editing)});
+
+/* 사진 바꾸기: 1600px로 줄여서 저장 */
+let photoTarget=null,drag=null;
+function posOf(key){const ks=key.split('.');const sc=C.scenes[+ks[0]];if(ks[1]==='photo'){sc.photoPos=sc.photoPos||{};return sc.photoPos}sc.photos=sc.photos||[];if(!sc.photos[+ks[1]])sc.photos[+ks[1]]={src:''};return sc.photos[+ks[1]]}
+document.addEventListener('pointerdown',e=>{
+  if(!editing)return;const f=e.target.closest('[data-photo]');if(!f||!f.closest('#pages')||f.classList.contains('empty'))return;
+  e.preventDefault();const k=stage.getBoundingClientRect().width/1600;const p=posOf(f.dataset.photo);
+  drag={f,key:f.dataset.photo,x:e.clientX,y:e.clientY,k,dx:p.dx||0,dy:p.dy||0,s:p.s||1,resize:!!e.target.closest('.rs'),moved:false};
+  f.setPointerCapture&&f.setPointerCapture(e.pointerId);
+});
+document.addEventListener('pointermove',e=>{
+  if(!drag)return;const mx=(e.clientX-drag.x)/drag.k,my=(e.clientY-drag.y)/drag.k;
+  if(Math.abs(mx)+Math.abs(my)>4)drag.moved=true;if(!drag.moved)return;
+  const p=posOf(drag.key);
+  if(drag.resize){const w=drag.f.offsetWidth||400;p.s=Math.max(.3,Math.min(2.5,+(drag.s*(1+(mx+my)/(w)).toFixed(3))))}
+  else{p.dx=Math.round(drag.dx+mx);p.dy=Math.round(drag.dy+my)}
+  posFig(drag.f,p);
+});
+document.addEventListener('pointerup',e=>{
+  if(!drag)return;const d=drag;drag=null;
+  if(d.moved){scheduleSave();return}
+  if(d.resize)return;
+  photoTarget=d.key;$('edFile').value='';$('edFile').click();
+});
+document.addEventListener('click',e=>{   // 빈 사진 칸 누르면 사진 넣기
+  if(!editing)return;const f=e.target.closest('.ph.empty[data-photo]');if(!f||!f.closest('#pages'))return;
+  photoTarget=f.dataset.photo;$('edFile').value='';$('edFile').click();
+});
+function shrink(file){return new Promise((res,rej)=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(),'image/jpeg',0.86)};img.onerror=rej;img.src=u})}
+$('edFile').addEventListener('change',async()=>{
+  const file=$('edFile').files[0];if(!file||!photoTarget)return;
+  setStat('사진 올리는 중…');
+  try{
+    const blob=await shrink(file);let src;
+    if(assetsNS){const r=await assetsNS.upload(blob);src=r.url||('/_blob/'+r.id)}
+    else src=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(blob)});
+    const ks=photoTarget.split('.');const sc=C.scenes[+ks[0]];
+    if(ks[1]==='photo')sc.photo=src;else{sc.photos=sc.photos||[];const old=sc.photos[+ks[1]]||{};sc.photos[+ks[1]]={...old,src,video:undefined}}
+    scheduleSave();const k=cur;renderPages();cur=-1;goto(k,false);
+  }catch(err){setStat('사진을 올리지 못했어요')}
+});
+
+
+/* ---------- 장면 목록(썸네일) ---------- */
+function firstImg(o){if(!o||typeof o!=='object')return null;for(const k of ['poster','photo','src'])if(typeof o[k]==='string'&&o[k])return o[k];for(const v of Object.values(o)){if(v&&typeof v==='object'){const r=firstImg(v);if(r)return r}}return null}
+function toggleGrid(on){
+  const G=$('grid');on=on==null?!G.classList.contains('on'):on;
+  if(!on){G.classList.remove('on');return}
+  finishAll&&anims.length&&finishAll();
+  const W=G.querySelector('.gw');W.textContent='';const cs=S[cur]?.sc;
+  C.scenes.forEach((sc,j)=>{
+    const b=document.createElement('button');if(j===cs)b.className='now';
+    const th=document.createElement('div');th.className='th'+(sc.type==='map'?' map':'');
+    const im=sc.type==='map'?null:firstImg(sc);
+    if(im)th.style.backgroundImage='url("'+im.replace(/"/g,'%22')+'")';else th.textContent=sc.type==='map'?'🗺':sc.type==='cover'?'📖':'✎';
+    const nm=document.createElement('div');nm.className='nm';
+    const t=sc.type==='map'?(MAPS[sc.key]?.name||'지도'):sc.type==='cover'?(sc.title||'표지'):(sc.header||sc.q||sc.q1||sc.ch||sc.title||'장면');
+    const bb=document.createElement('b');bb.textContent=(j+1)+'';nm.appendChild(bb);nm.appendChild(document.createTextNode(String(t).replace(/\n/g,' ')));
+    b.appendChild(th);b.appendChild(nm);
+    b.addEventListener('click',e=>{e.stopPropagation();const k=S.findIndex(s=>s.sc===j);G.classList.remove('on');if(k>=0)goto(k,false)});
+    W.appendChild(b);if(j===cs)setTimeout(()=>b.scrollIntoView({block:'center'}),0);
+  });
+  G.classList.add('on');
+}
+$('grid').addEventListener('click',e=>{if(e.target.id==='grid'||e.target.classList.contains('gw'))toggleGrid(false)});
+$('grid').addEventListener('pointerup',e=>e.stopPropagation());
+$('bGrid').addEventListener('click',e=>{e.stopPropagation();toggleGrid()});
+
+/* ---------- 조작 ---------- */
+addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('[contenteditable]'))return;     // 글자 고치는 중에는 넘기지 않음
+  if(e.target.closest&&e.target.closest('.vbar,video')){e.stopPropagation();e.target.blur&&e.target.blur()}   // 영상 툴바를 만진 뒤에도 키는 장면 넘기기에 씀
+  const k=e.key;
+  if($('grid').classList.contains('on')){if(k==='g'||k==='G'||k==='Escape'){e.preventDefault();toggleGrid(false)}return}
+  if(k==='g'||k==='G'){e.preventDefault();toggleGrid(true);return}
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+  else if(k==='Home'){goto(0,false)}
+  else if(k==='End'){goto(S.length-1,false)}
+  else if(k==='f'||k==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(err){}}
+  else if(k==='v'||k==='V'){if(document.querySelector('.page.on .vbar'))vbigToggle()}
+  else if(k==='Escape'&&document.body.classList.contains('vbig')){vbigToggle(false)}
+  else if(k==='e'||k==='E'){setEditing(!editing)}
+  else if(k==='Escape'&&editing){setEditing(false)}
+  else if(k==='h'||k==='H'||k==='?'){$('help').classList.toggle('on')}
+  else if(k==='p'||k==='P'){const v=curVideo();if(v){v.paused?v.play().catch(()=>{}):v.pause()}}
+  else if(k==='r'||k==='R'){const v=curVideo();if(v){v.pause();v.currentTime=0}}
+  else if(/^[1-9]$/.test(k)){const ch=chapters();const t=ch[+k-1];if(t!=null)goto(t,false)}
+},true);
+$('bNext').addEventListener('click',e=>{e.stopPropagation();next()});$('bPrev').addEventListener('click',e=>{e.stopPropagation();prev()});
+let down=null;
+addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:Date.now()}});
+addEventListener('pointerup',e=>{
+  if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;const d0=down;down=null;
+  if(editing)return;
+  if(e.target.closest('video')){setTimeout(()=>{const ae=document.activeElement;if(ae&&ae.blur)ae.blur();e.target.blur();document.body.focus()},60);return}   // 툴바 만진 뒤 키보드가 다시 장면 넘기기로
+  if(e.target.closest('#nav,#editBtn,#bGrid'))return;
+  if($('help').classList.contains('on')){$('help').classList.remove('on');return}
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev();return}
+  if(Math.abs(dx)<12&&Math.abs(dy)<12&&Date.now()-d0.t<600){e.clientX<innerWidth/3?prev():next()}
+});
+
+/* ---------- 시작: 기본 내용 → 저장된 내용 불러오기 ---------- */
+function valid(o){return o&&Array.isArray(o.scenes)&&o.scenes.length&&o.scenes.every(s=>s&&typeof s.type==='string')}
+function migrate(o){(o.scenes||[]).forEach(sc=>{if(Array.isArray(sc.photos)&&sc.photos.length===2&&sc.photos[0]&&sc.photos[0].src==='assets/path1.jpg'&&sc.photos[1]&&sc.photos[1].src==='assets/path2.jpg')sc.photos=[sc.photos[1]];if(Array.isArray(sc.photos)&&sc.photos.length===2&&sc.photos[0]&&sc.photos[0].src==='assets/bfly1.jpg'&&sc.photos[1]&&sc.photos[1].src==='assets/bfly2.jpg')sc.photos=[sc.photos[1]]});if((o.v||0)<5){const D=DEFAULT.scenes;const sc=o.scenes;
+  const ken=sc.find(x=>x.type==='photo'&&(x.q||'').includes('케니아를 어떻게'));const dk=D.find(x=>x.side1==='Ofrenda');if(ken&&ken.side1==null&&dk){ken.side1=dk.side1;ken.side2=dk.side2;ken.sideChip=dk.sideChip}
+  const li=sc.findIndex(x=>x.type==='map'&&x.key==='lake1');const dc=D.find(x=>(x.header||'').includes('목공예'));if(li>=0&&dc&&!sc.some(x=>(x.header||'').includes('목공예')))sc.splice(li+1,0,JSON.parse(JSON.stringify(dc)));
+  const bell=sc.find(x=>x.side1==='Campanero'||x.side1==='Campaninero');if(bell&&bell.qReveal==null)bell.qReveal=true;
+  o.v=5}
+ if((o.v||0)<6){const w=o.scenes.find(x=>x.type==='map'&&x.key==='world');if(w&&w.memo3==null){w.memo3=w.memo;w.memo='에스파냐 자리에 ?\nQ 이 나라는 어디일까요?\n→ 이름 공개';w.memo2='에스파냐 (스페인)\n→ 약 500년 전, 이 나라 사람들이 배를 타고…'}
+  const c=o.scenes.find(x=>x.type==='map'&&x.key==='central');if(c&&/순서대로/.test(c.memo||''))c.memo='아스테카 ≠ 푸레페차 · 미초아칸\nQ 무엇이 함께 왔을까?\n→ 무슨 일이 있었는지 순서대로';
+  o.v=6}
+ (o.scenes||[]).forEach(sc=>{if(sc.side1==='Campanero'||sc.side1==='Campaninero'){delete sc.side1;delete sc.side2;delete sc.sideChip}});return o}
+try{let l=localStorage.getItem(LS);if(l){const o=JSON.parse(l);if(valid(o))C=migrate(o)}}catch(e){}
+buildSteps();renderPages();goto(0,false);
+if(!window.claude){canEdit=true;$('editBtn').classList.add('show');$('edExport').style.display='';$('edImport').style.display=''}   // 파일로 연 버전: 이 브라우저에 저장
+else{
+  (async()=>{
+    try{assetsNS=await window.claude.use('assets')}catch(e){}
+    try{
+      const db=await window.claude.use('db');
+      if(db){dbDoc=db.doc('content/main');
+        const snap=await dbDoc.get().catch(()=>null);
+        const data=snap&&(typeof snap.data==='function'?snap.data():snap.data!==undefined?snap.data:snap);
+        if(data&&data.json){const o=JSON.parse(data.json);if(valid(o)&&!editing&&(o.v||0)>=10){C=migrate(o);rebuild(S[cur]?S[cur].sc:0)}}
+      }
+    }catch(e){dbDoc=null}
+    if(assetsNS){canEdit=true;$('editBtn').classList.add('show')}
+  })();
+}
+
+}
+</script>
+</body>
+</html>
